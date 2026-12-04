@@ -1,0 +1,21 @@
+# internal working notes, never committed
+BRIEF.md
+BUILD-PLAN.md
+CHECKLIST.md
+DESIGN.md
+INPUTS.md
+REVERSE-PLAN.md
+WRITING.md
+NOTES.md
+docs/reference/
+docs/research/
+docs/source/
+submission/
+# build and local state
+node_modules
+dist
+.env
+app/data/chats/
+app/web/screenshots/
+app/library/n8n/
+app/web/mock/shots.mjs

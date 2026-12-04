@@ -1,0 +1,260 @@
+{
+  "app": "Dropbox",
+  "slug": "dropbox",
+  "website": "https://www.dropbox.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": true,
+    "toolkit": "DROPBOX",
+    "auth_types": [
+      "oauth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Own branding on the Dropbox consent screen",
+      "Own API rate limits and quota",
+      "Scopes or permissions that the Composio-managed app does not offer"
+    ]
+  },
+  "difficulty": {
+    "level": "easy",
+    "reason": "Dropbox OAuth app creation is self-serve in the Developer Console, and no review or approval wait is documented for normal API apps.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s1"
+      ],
+      "quote": "Before you can get started, you'll need to register your app with Dropbox by creating a new app in the Developer Console."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [],
+  "limits_while_waiting": [
+    {
+      "limit": "You can generate an access token for your own account in the app's Settings tab while building the integration.",
+      "applies_to": "Development and testing with the developer's own Dropbox account",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Open the app, go to the Settings tab, and click Generate access token in the OAuth 2 section."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Dropbox account",
+      "why": "You need to sign in to create and manage the OAuth app in the Developer Console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Before you can get started, you'll need to register your app with Dropbox by creating a new app in the Developer Console."
+      }
+    },
+    {
+      "item": "Registered redirect URI",
+      "why": "Dropbox checks that the authorization request redirect URI exactly matches one registered in the app settings.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Dropbox checks that the specified redirect_uri parameter in your Authorization URL matches one of the registered values at authorization time."
+      }
+    },
+    {
+      "item": "Scope list",
+      "why": "The scopes selected on the Permissions tab determine what the access token can do.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "The selected scopes are applied to your access token and determine which API calls your application is allowed to execute."
+      }
+    },
+    {
+      "item": "App key and app secret",
+      "why": "The authorization URL uses the app key, and the token exchange uses the app secret.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Call the /oauth2/token endpoint with your app's client_secret to exchange the code for an access token in order to make API calls"
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "The Developer Console requires a Dropbox sign-in.",
+      "fix": "Sign in with the Dropbox account that will own the app, then reopen the Developer Console.",
+      "evidence": {
+        "label": "tested",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "The console redirected to the Dropbox login page."
+      }
+    },
+    {
+      "blocker": "The redirect URI in the authorization request does not match a registered value.",
+      "fix": "Add the exact redirect URI under OAuth 2 in the app's Settings tab, then retry the authorization request.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Dropbox checks that the specified redirect_uri parameter in your Authorization URL matches one of the registered values at authorization time."
+      }
+    },
+    {
+      "blocker": "The app requests more permissions than users or reviewers expect.",
+      "fix": "Request the least permissions needed, and add more scopes later if the app requires them.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Always ask for the least amount permissions required by your applications."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to Dropbox and open the Developer Console.",
+      "who": "you",
+      "url": "https://www.dropbox.com/developers/apps",
+      "why_human": "Dropbox requires a signed-in account before it shows the app console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Before you can get started, you'll need to register your app with Dropbox by creating a new app in the Developer Console."
+      }
+    },
+    {
+      "n": 2,
+      "text": "Create a new app and choose the API type and content access level.",
+      "who": "you",
+      "url": "https://www.dropbox.com/developers/apps",
+      "why_human": "The console asks for the app name and access model, and the account must be signed in.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "As you create your Dropbox application, you will also be prompted to select the scope of file access."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Open the Permissions tab and select only the scopes your app needs.",
+      "who": "you",
+      "url": "https://www.dropbox.com/developers/apps",
+      "why_human": "Scope selection happens inside the signed-in app console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "When you create your application in the Developer Console, you'll choose from different scopes in the 'Permissions' tab."
+      }
+    },
+    {
+      "n": 4,
+      "text": "Open the Settings tab, find OAuth 2, and add the exact redirect URI.",
+      "who": "you",
+      "url": "https://www.dropbox.com/developers/apps",
+      "why_human": "Redirect URI registration is inside the signed-in app settings.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "You'll need to register the exact redirect URI(s) your app may use in the Developer Console for your application."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Copy the app key and app secret from the OAuth 2 section.",
+      "who": "you",
+      "url": "https://www.dropbox.com/developers/apps",
+      "why_human": "The app key and secret are shown only inside the signed-in app console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "That page will guide you through the process of registering your app, selecting permissions, and obtaining an app key and secret (a.k.a. client_id and client_secret) and inputting redirect URIs."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Send users to Dropbox's authorization URL with your app key, redirect URI, and response type code.",
+      "who": "agent",
+      "url": "https://www.dropbox.com/oauth2/authorize",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Construct a Dropbox authorization URL, with your application's client_id and redirect_uri (if applicable) and specifying the response_type of code, and present it to the user"
+      }
+    },
+    {
+      "n": 7,
+      "text": "Exchange the returned authorization code at Dropbox's token endpoint using the app secret.",
+      "who": "agent",
+      "url": "https://api.dropboxapi.com/oauth2/token",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Call the /oauth2/token endpoint with your app's client_secret to exchange the code for an access token in order to make API calls"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OAuth",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Dropbox Developer Console",
+      "url": "https://www.dropbox.com/developers/apps",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "blocked"
+    }
+  ],
+  "unverified": [
+    "Dropbox did not document a formal app review or approval wait on the OAuth page that was read.",
+    "The setup time was not stated on the Dropbox pages that were read.",
+    "The exact OAuth scopes needed depend on the API calls the app will make and were not listed on the OAuth page.",
+    "PKCE support and refresh-token behavior were not confirmed from the readable part of the Dropbox OAuth page."
+  ],
+  "chat_blocks": [
+    "summary",
+    "actions"
+  ]
+}

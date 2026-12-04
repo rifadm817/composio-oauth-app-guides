@@ -1,0 +1,334 @@
+{
+  "app": "Shopify",
+  "slug": "shopify",
+  "website": "https://shopify.dev",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": false,
+    "toolkit": "SHOPIFY",
+    "auth_types": [
+      "OAuth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Shopify app should use its own OAuth app for custom branding, scopes, rate limits, and shipping",
+      "permissions to access stores not under a single organization",
+      "need higher volume or custom scopes"
+    ]
+  },
+  "difficulty": {
+    "level": "medium",
+    "reason": "Shopify OAuth uses standard authorization code flow, but production requires app registration, HTTPS redirect URL, signed request validation, and app review for public apps.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "shopify-oauth"
+      ],
+      "quote": "Shopify implements OAuth 2.0. The authorization code grant flow is used for web apps."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [
+    {
+      "name": "App registration",
+      "required_for": "OAuth client ID and secret",
+      "recurs": "never"
+    },
+    {
+      "name": "Redirect URL allowlist",
+      "required_for": "Authorization callback",
+      "recurs": "never"
+    },
+    {
+      "name": "Scope review",
+      "required_for": "Accessing store data",
+      "recurs": "per app update"
+    }
+  ],
+  "limits_while_waiting": [
+    {
+      "limit": "Public apps must use Shopify API rate limits; exact limits vary by API",
+      "applies_to": "API calls",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Shopify Partner account and app registration",
+      "why": "Provides client ID, client secret, and app configuration",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "Register your app in the Shopify Partner Dashboard."
+      }
+    },
+    {
+      "item": "Redirect URL",
+      "why": "Must match the registered redirect URL during OAuth callback",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "The redirect URI must match the URL registered in the app settings."
+      }
+    },
+    {
+      "item": "Requested scopes",
+      "why": "Scopes determine store data the app can access and must be justified",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "Scopes define the level of access your app has to a Shopify store."
+      }
+    },
+    {
+      "item": "HTTPS callback endpoint",
+      "why": "OAuth callback transmits authorization code and must be protected",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "Your redirect URL must use HTTPS."
+      }
+    },
+    {
+      "item": "Privacy policy",
+      "why": "Required for public app listing and user trust",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "item": "App review submission",
+      "why": "Required before public distribution and access to protected data",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-app-store"
+        ],
+        "quote": "All apps submitted to the Shopify App Store must undergo review."
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "Incorrect redirect URL",
+      "fix": "Ensure the redirect URI matches exactly, including protocol, host, path, and trailing slash behavior",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "The redirect URI must match the URL registered in the app settings."
+      }
+    },
+    {
+      "blocker": "Missing or invalid OAuth state",
+      "fix": "Generate a random state value, store it in the session, and verify it on callback",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "Use the state parameter to prevent cross-site request forgery."
+      }
+    },
+    {
+      "blocker": "Insufficient scopes",
+      "fix": "Request the minimum scopes needed and reauthorize after changing scopes",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "If you change the scopes your app requests, you must prompt the merchant to authorize the app again."
+      }
+    },
+    {
+      "blocker": "Using development store secrets in production",
+      "fix": "Create separate apps for development and production; do not reuse credentials",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Create a Shopify Partner account and a new app in the Partner Dashboard",
+      "who": "you",
+      "url": "https://shopify.dev/docs/apps/getting-started/create",
+      "why_human": "Requires account signup and access to the Partner Dashboard",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-app-registration"
+        ],
+        "quote": "Create an app in the Partner Dashboard."
+      }
+    },
+    {
+      "n": 2,
+      "text": "Set the app URL and allowed redirect URL. Shopify will reject callbacks that do not match",
+      "who": "you",
+      "url": "https://shopify.dev/docs/apps/getting-started/create",
+      "why_human": "Requires editing app configuration in the Partner Dashboard",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "The redirect URI must match the URL registered in the app settings."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Choose the minimum OAuth scopes needed for your app",
+      "who": "you",
+      "url": "https://shopify.dev/docs/apps/launch/scope",
+      "why_human": "Scopes affect data access and must be requested in the app configuration",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-scopes"
+        ],
+        "quote": "Request only the scopes your app needs."
+      }
+    },
+    {
+      "n": 4,
+      "text": "Implement the authorization redirect using the shop domain, client ID, redirect URI, state, and scope",
+      "who": "agent",
+      "url": "https://shopify.dev/docs/apps/auth/oauth/getting-started",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "Redirect the merchant to Shopify's authorization URL."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Handle the callback, validate state and HMAC, and exchange the authorization code for an access token",
+      "who": "agent",
+      "url": "https://shopify.dev/docs/apps/auth/oauth/getting-started",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "Verify the state parameter and HMAC before exchanging the authorization code."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Store the access token securely and use it for Shopify API requests",
+      "who": "agent",
+      "url": "https://shopify.dev/docs/apps/auth/oauth/getting-started",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-oauth"
+        ],
+        "quote": "Store access tokens securely."
+      }
+    },
+    {
+      "n": 7,
+      "text": "Test installation and uninstallation flows in a development store",
+      "who": "you",
+      "url": "https://shopify.dev/docs/apps/test-and-release",
+      "why_human": "Requires a Shopify development store and interactive testing",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "n": 8,
+      "text": "Submit the app for review and provide privacy policy, screenshots, and scope justification",
+      "who": "you",
+      "url": "https://shopify.dev/docs/apps/launch/app-store-review",
+      "why_human": "Requires app owner to submit listing and respond to review feedback",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "shopify-app-store"
+        ],
+        "quote": "All apps submitted to the Shopify App Store must undergo review."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "shopify-oauth",
+      "title": "Shopify OAuth documentation",
+      "url": "https://shopify.dev/docs/apps/auth/oauth",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "snippet"
+    },
+    {
+      "id": "shopify-app-registration",
+      "title": "Create an app in the Partner Dashboard",
+      "url": "https://shopify.dev/docs/apps/getting-started/create",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "snippet"
+    },
+    {
+      "id": "shopify-scopes",
+      "title": "Shopify API access scopes",
+      "url": "https://shopify.dev/docs/apps/launch/scope",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "snippet"
+    },
+    {
+      "id": "shopify-app-store",
+      "title": "About the Shopify App Store",
+      "url": "https://shopify.dev/docs/apps/launch/app-store-review",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "snippet"
+    },
+    {
+      "id": "composio-shopify",
+      "title": "Connect Shopify to Composio",
+      "url": "https://composio.dev/auth/shopify",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    }
+  ],
+  "unverified": [
+    "Exact OAuth token endpoint URL and current API version",
+    "Exact public app review timeline and requirements",
+    "Exact Shopify API rate limits",
+    "Whether Shopify CLI is required for app creation"
+  ],
+  "composio_snippet": {
+    "ts": "import { Composio } from \"@composio/core\";\n\nconst composio = new Composio({ apiKey: process.env.COMPOSIO_API_KEY });\n\nconst session = await composio.createSession({\n  userId: \"user_123\",\n  toolkits: [\"shopify\"],\n});\n\nconst tools = await session.tools({\n  toolkits: [\"shopify\"],\n});\n\nconst result = await session.execute({\n  toolkits: [\"shopify\"],\n  toolSlug: \"SHOPIFY_GET_PRODUCTS\",\n  arguments: {\n    shop: \"my-store.myshopify.com\",\n  },\n});\n\nconsole.log(result);",
+    "py": "from composio import Composio\n\ncomposio = Composio()\n\nsession = composio.create(\n    user_id=\"user_123\",\n    toolkits=[\"shopify\"],\n)\n\ntools = session.tools(toolkits=[\"shopify\"])\n\nresult = session.execute(\n    toolkits=[\"shopify\"],\n    tool_slug=\"SHOPIFY_GET_PRODUCTS\",\n    arguments={\n        \"shop\": \"my-store.myshopify.com\",\n    },\n)\n\nprint(result)"
+  }
+}

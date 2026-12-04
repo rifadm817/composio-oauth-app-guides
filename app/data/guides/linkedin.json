@@ -1,0 +1,356 @@
+{
+  "app": "LinkedIn",
+  "slug": "linkedin",
+  "website": "https://www.linkedin.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": true,
+    "toolkit": "LINKEDIN",
+    "auth_types": [
+      "oauth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Show your own app name on the LinkedIn consent screen.",
+      "Use your own provider rate limits instead of shared Composio quotas.",
+      "Request scopes that the Composio-managed app does not include.",
+      "Support faster polling triggers for your own integration."
+    ]
+  },
+  "difficulty": {
+    "level": "medium",
+    "reason": "The OAuth 2.0 code flow is standard, but scopes beyond open permissions depend on LinkedIn product approval.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s1"
+      ],
+      "quote": "The scopes available to your app depend on which Products or Partner Programs your app has access to."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [
+    {
+      "name": "Product access review",
+      "required_for": "Scopes beyond open permissions"
+    }
+  ],
+  "limits_while_waiting": [
+    {
+      "limit": "Use open permissions such as r_liteprofile, r_emailaddress, and w_member_social.",
+      "applies_to": "Before product approval",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Open permissions available to all applications are of this type such as r_liteprofile, r_emailaddress, and w_member_social."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "LinkedIn developer account and app",
+      "why": "You need an app in the Developer Portal to get a Client ID and Client Secret.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "A LinkedIn Developer application to create a new application or select your existing application"
+      }
+    },
+    {
+      "item": "HTTPS redirect URI",
+      "why": "LinkedIn only redirects to trusted absolute HTTPS URLs registered in the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Add the redirect (callback) URL via HTTPS to your server."
+      }
+    },
+    {
+      "item": "Client ID and Client Secret",
+      "why": "The app uses these credentials to identify itself and exchange the authorization code.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Each application is assigned a unique Client ID (Consumer key/API key) and Client Secret."
+      }
+    },
+    {
+      "item": "Scope list",
+      "why": "Request the fewest scopes, because the member must approve every scope at once.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "If multiple scopes are requested, the user must consent to all of them and may not select the individual scopes."
+      }
+    },
+    {
+      "item": "Product access for additional scopes",
+      "why": "New scopes become available only after LinkedIn approves the related product.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "You can apply for new Products under the Products tab. If approved, your app will have access to new scopes."
+      }
+    },
+    {
+      "item": "Scope justification",
+      "why": "Write a short reason for each scope and keep the request limited to member data you need.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Always request the minimal permission scopes necessary for your use case."
+      }
+    },
+    {
+      "item": "LinkedIn Page and business identity",
+      "why": "LinkedIn may ask for the organization page behind the app, but the docs read did not confirm this.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "item": "Privacy policy URL",
+      "why": "LinkedIn may ask for a public privacy policy in app review, but the docs read did not confirm it.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "item": "Demo video",
+      "why": "A screen recording can show consent and an API call, but the docs read did not confirm a video requirement.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "Redirect URI is not HTTPS or is not absolute",
+      "fix": "Register an absolute HTTPS callback URL in the app's Auth tab before testing.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Add the redirect (callback) URL via HTTPS to your server."
+      }
+    },
+    {
+      "blocker": "The app requests a scope that is not enabled by an approved product",
+      "fix": "Apply for the product under the Products tab and use open scopes until it is approved.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "You can apply for new Products under the Products tab. If approved, your app will have access to new scopes."
+      }
+    },
+    {
+      "blocker": "The authorization code expires before exchange",
+      "fix": "Exchange the code immediately; if it expires, restart the authorization request.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "the authorization code has a 30-minute lifespan and must be used immediately."
+      }
+    },
+    {
+      "blocker": "Client Secret leaks through a URL or client-side code",
+      "fix": "Keep the secret on the server and never put it in a URL or query string.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Do not share your Client Secret value with anyone, and do not pass it in the URL when making API calls, or URI query-string parameters, or post in support forums, chat, etc."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to the LinkedIn Developer Portal and create or open your app.",
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps",
+      "why_human": "The portal needs a LinkedIn account to create and own the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "A LinkedIn Developer application to create a new application or select your existing application"
+      }
+    },
+    {
+      "n": 2,
+      "text": "Open the Auth tab and copy the Client ID and Client Secret.",
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps",
+      "why_human": "The credentials are shown in the signed-in app settings.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Click the Auth tab to view your application credentials."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Add an absolute HTTPS redirect URI to the Auth tab.",
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps",
+      "why_human": "The callback URL is registered in the signed-in app settings.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "LinkedIn servers will only communicate with URLs that you have identified as trusted."
+      }
+    },
+    {
+      "n": 4,
+      "text": "Choose the smallest scope set, starting with open permissions.",
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps",
+      "why_human": "Scope access depends on the products approved for the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Open permissions available to all applications are of this type such as r_liteprofile, r_emailaddress, and w_member_social."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Apply for any product that supplies a scope you need.",
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps",
+      "why_human": "LinkedIn reviews the product request before the scope becomes available.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "You can apply for new Products under the Products tab. If approved, your app will have access to new scopes."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Implement the authorization request and token exchange.",
+      "who": "agent",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "The Authorization Code Flow is used for applications to request permission from a LinkedIn member to access their account data."
+      }
+    },
+    {
+      "n": 7,
+      "text": "Test sign-in, consent, and one API call with a test LinkedIn account.",
+      "who": "you",
+      "why_human": "A real LinkedIn member must approve the consent screen.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "the browser is redirected to LinkedIn's authorization consent window."
+      }
+    },
+    {
+      "n": 8,
+      "text": "Wait for LinkedIn to approve the product request before using the new scopes.",
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps",
+      "why_human": "Only LinkedIn can approve the request, and the wait is outside your control.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "If approved, your app will have access to new scopes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "LinkedIn 3-Legged OAuth Flow",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Authenticating with OAuth 2.0 Overview",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "Managed vs custom auth",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s4",
+      "title": "LinkedIn Developers",
+      "url": "https://www.linkedin.com/developers/apps",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "blocked"
+    }
+  ],
+  "unverified": [
+    "LinkedIn does not publish a fixed setup time for a new OAuth app.",
+    "LinkedIn does not publish a fixed approval time for product access requests.",
+    "The LinkedIn docs read did not confirm a LinkedIn Page requirement.",
+    "The LinkedIn docs read did not confirm a privacy policy URL requirement.",
+    "The LinkedIn docs read did not confirm a demo video requirement.",
+    "The docs read did not say whether product access review recurs.",
+    "The console check failed because the browser could not launch, so the signed-in screens were not verified."
+  ],
+  "composio_snippet": {
+    "ts": "import { Composio } from '@composio/core';\n\nconst composio = new Composio();\nconst session = await composio.create(\"user_123\", {\n  authConfigs: {\n    linkedin: \"ac_your_linkedin_config\",\n    // toolkits not listed here still use Composio managed auth\n  },\n});",
+    "py": "from composio import Composio\n\ncomposio = Composio()\nsession = composio.create(\n    user_id=\"user_123\",\n    auth_configs={\n        \"linkedin\": \"ac_your_linkedin_config\",\n        # toolkits not listed here still use Composio managed auth\n    },\n)"
+  }
+}

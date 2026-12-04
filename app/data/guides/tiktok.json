@@ -1,0 +1,343 @@
+{
+  "app": "TikTok",
+  "slug": "tiktok",
+  "website": "https://developers.tiktok.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": true,
+    "toolkit": "TIKTOK",
+    "auth_types": [
+      "OAuth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Show your own app name on the TikTok consent screen.",
+      "Request scopes outside the set that Composio's managed TikTok app is configured for.",
+      "Get dedicated TikTok rate limits instead of sharing Composio's app quota.",
+      "Control polling and triggers if your product needs them."
+    ]
+  },
+  "difficulty": {
+    "level": "medium",
+    "reason": "Registering the OAuth app and redirect URI is routine, but public use waits on app review.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s2"
+      ],
+      "quote": "Test integrations in a restricted environment without having to submit your app for review."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [
+    {
+      "name": "App review",
+      "required_for": "Production access for real TikTok users"
+    }
+  ],
+  "limits_while_waiting": [
+    {
+      "limit": "Use sandbox accounts only; the app is not available to the public before review.",
+      "applies_to": "TikTok sandbox",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Test integrations in a restricted environment without having to submit your app for review."
+      }
+    },
+    {
+      "limit": "Connect a test account right away and skip app registration and app review.",
+      "applies_to": "Composio managed app",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "No app registration. You skip the provider's developer portal, client credentials, redirect URIs, and app review."
+      }
+    },
+    {
+      "limit": "No public access for real TikTok users before approval.",
+      "applies_to": "Own OAuth app before approval",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "TikTok developer account and organization",
+      "why": "The Developer Portal places apps under an organization, and teammates can be invited.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Create an organization"
+      }
+    },
+    {
+      "item": "Registered app with client key and secret",
+      "why": "Login Kit needs the client key and secret issued in Manage apps.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Then obtain a client key and secret from the developer portal on https://developers.tiktok.com under Manage apps."
+      }
+    },
+    {
+      "item": "At least one HTTPS redirect URI with no query parameters or fragment",
+      "why": "TikTok requires an absolute static HTTPS URI registered in the Login Kit product.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "This redirect URI must be registered in the Login Kit product configuration for your app."
+      }
+    },
+    {
+      "item": "Scope list limited to the access the app needs",
+      "why": "TikTok assigns scopes to the app in the developer portal, and users see each scope on the consent screen.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "These scope(s) are assigned to your application on the TikTok for Developers website."
+      }
+    },
+    {
+      "item": "Privacy policy URL",
+      "why": "A public privacy policy may be required before review, but the requirement was not confirmed.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "item": "Demo video",
+      "why": "A walkthrough video may be required before review, but the requirement was not confirmed.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "item": "Written scope justification",
+      "why": "Reviewers may ask why each scope is needed, but the requirement was not confirmed.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "TikTok rejects redirect URIs that use HTTP, query parameters, or fragments.",
+      "fix": "Register an absolute HTTPS URI with no parameters and no hash character.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "URIs must be static. Parameters will be denied."
+      }
+    },
+    {
+      "blocker": "The app can register no more than 10 redirect URIs.",
+      "fix": "Consolidate callbacks under one or two stable HTTPS paths.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "A maximum of 10 URIs is supported."
+      }
+    },
+    {
+      "blocker": "App review can reject a submission that lacks a privacy policy, demo video, or scope justification.",
+      "fix": "Prepare all three before submitting and match them to the scopes requested.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "blocker": "Composio's managed TikTok app shares provider rate limits with other customers.",
+      "fix": "Register your own TikTok OAuth app for dedicated quota.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Its OAuth app is shared with other Composio customers, so you may run into shared provider rate limits as your usage grows."
+      }
+    },
+    {
+      "blocker": "The app cannot serve real users until app review passes.",
+      "fix": "Test with sandbox accounts and submit the app for review when the flow works.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Test integrations in a restricted environment without having to submit your app for review."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Create a TikTok developer account and an organization in the Developer Portal.",
+      "who": "you",
+      "url": "https://developers.tiktok.com/apps",
+      "why_human": "A person must sign in and complete account setup in the browser.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Create an organization"
+      }
+    },
+    {
+      "n": 2,
+      "text": "Register the app in Manage apps and copy the client key.",
+      "who": "you",
+      "url": "https://developers.tiktok.com/apps",
+      "why_human": "App creation happens in a signed-in developer portal.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Create an app on the Developer Portal to access TikTok's developer tools and integrations."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Add Login Kit and register each HTTPS redirect URI.",
+      "who": "you",
+      "url": "https://developers.tiktok.com/apps",
+      "why_human": "The Login Kit product and redirect URIs are configured in the signed-in developer portal.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "This redirect URI must be registered in the Login Kit product configuration for your app."
+      }
+    },
+    {
+      "n": 4,
+      "text": "Create a Composio auth config for TIKTOK and enter the client key and client secret from the TikTok portal.",
+      "who": "you",
+      "url": "https://dashboard.composio.dev/~/project/auth-configs",
+      "why_human": "The client secret is sensitive and must be entered by a person.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard. Then copy the Client ID and Client Secret back into Composio."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Run the login flow in the TikTok sandbox with test accounts and check the returned scopes.",
+      "who": "you",
+      "url": "https://developers.tiktok.com/docs/en/get-started",
+      "why_human": "A TikTok test account must sign in and grant consent.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Test integrations in a restricted environment without having to submit your app for review."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Submit the app for review with the privacy policy, demo video, and scope justification.",
+      "who": "you",
+      "why_human": "Submission includes declarations that only the app owner can make.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "n": 7,
+      "text": "Wait for the review result and respond to any reviewer requests.",
+      "who": "you",
+      "why_human": "The result arrives by email or portal notification, and the owner must reply.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Web | TikTok for Developers",
+      "url": "https://developers.tiktok.com/docs/en/login-kit-web",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Get Started | TikTok for Developers",
+      "url": "https://developers.tiktok.com/docs/en/get-started",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "Managed vs custom auth",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s4",
+      "title": "Managed OAuth apps",
+      "url": "https://docs.composio.dev/toolkits/managed-auth",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "snippet"
+    }
+  ],
+  "unverified": [
+    "TikTok's published setup time for an OAuth app was not confirmed.",
+    "TikTok's published app review time was not confirmed.",
+    "Whether TikTok requires a privacy policy URL for every app review was not confirmed.",
+    "Whether TikTok requires a demo video for app review was not confirmed.",
+    "Whether TikTok requires a written scope justification for app review was not confirmed.",
+    "Whether TikTok requires business verification or a security assessment for Login Kit apps was not confirmed.",
+    "Whether app review recurs on a fixed schedule was not confirmed.",
+    "The exact app review submission URL was not confirmed.",
+    "The developer console sign-in step could not be observed because the browser tool failed to launch."
+  ],
+  "composio_snippet": {
+    "ts": "import { Composio } from '@composio/core';\n\nconst composio = new Composio();\nconst session = await composio.create(\"user_123\", {\n  authConfigs: {\n    tiktok: \"ac_your_tiktok_config\",\n    // toolkits not listed here still use Composio managed auth\n  },\n});",
+    "py": "from composio import Composio\n\ncomposio = Composio()\nsession = composio.create(\n    user_id=\"user_123\",\n    auth_configs={\n        \"tiktok\": \"ac_your_tiktok_config\",\n    },\n)"
+  }
+}

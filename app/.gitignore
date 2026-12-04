@@ -1,0 +1,5 @@
+node_modules
+library/n8n/
+.env
+data/chats/
+web/screenshots/

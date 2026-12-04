@@ -1,0 +1,3443 @@
+{
+ "source": "https://docs.composio.dev/toolkits/managed-auth.md",
+ "read_at": "2026-12-04",
+ "managed_oauth": [
+  {
+   "name": "Aircall",
+   "slug": "AIRCALL",
+   "path": "/toolkits/aircall.md"
+  },
+  {
+   "name": "Airtable",
+   "slug": "AIRTABLE",
+   "path": "/toolkits/airtable.md"
+  },
+  {
+   "name": "Apaleo",
+   "slug": "APALEO",
+   "path": "/toolkits/apaleo.md"
+  },
+  {
+   "name": "Asana",
+   "slug": "ASANA",
+   "path": "/toolkits/asana.md"
+  },
+  {
+   "name": "Attio",
+   "slug": "ATTIO",
+   "path": "/toolkits/attio.md"
+  },
+  {
+   "name": "Basecamp",
+   "slug": "BASECAMP",
+   "path": "/toolkits/basecamp.md"
+  },
+  {
+   "name": "Bitbucket",
+   "slug": "BITBUCKET",
+   "path": "/toolkits/bitbucket.md"
+  },
+  {
+   "name": "Blackbaud",
+   "slug": "BLACKBAUD",
+   "path": "/toolkits/blackbaud.md"
+  },
+  {
+   "name": "Boldsign",
+   "slug": "BOLDSIGN",
+   "path": "/toolkits/boldsign.md"
+  },
+  {
+   "name": "Box",
+   "slug": "BOX",
+   "path": "/toolkits/box.md"
+  },
+  {
+   "name": "Cal",
+   "slug": "CAL",
+   "path": "/toolkits/cal.md"
+  },
+  {
+   "name": "Calendly",
+   "slug": "CALENDLY",
+   "path": "/toolkits/calendly.md"
+  },
+  {
+   "name": "Canva",
+   "slug": "CANVA",
+   "path": "/toolkits/canva.md"
+  },
+  {
+   "name": "Capsule CRM",
+   "slug": "CAPSULE_CRM",
+   "path": "/toolkits/capsule_crm.md"
+  },
+  {
+   "name": "ClickUp",
+   "slug": "CLICKUP",
+   "path": "/toolkits/clickup.md"
+  },
+  {
+   "name": "Confluence",
+   "slug": "CONFLUENCE",
+   "path": "/toolkits/confluence.md"
+  },
+  {
+   "name": "Contentful",
+   "slug": "CONTENTFUL",
+   "path": "/toolkits/contentful.md"
+  },
+  {
+   "name": "Crowdin",
+   "slug": "CROWDIN",
+   "path": "/toolkits/crowdin.md"
+  },
+  {
+   "name": "Dart",
+   "slug": "DART",
+   "path": "/toolkits/dart.md"
+  },
+  {
+   "name": "Daytona",
+   "slug": "DAYTONA",
+   "path": "/toolkits/daytona.md"
+  },
+  {
+   "name": "Dialpad",
+   "slug": "DIALPAD",
+   "path": "/toolkits/dialpad.md"
+  },
+  {
+   "name": "Discord",
+   "slug": "DISCORD",
+   "path": "/toolkits/discord.md"
+  },
+  {
+   "name": "Discord Bot",
+   "slug": "DISCORDBOT",
+   "path": "/toolkits/discordbot.md"
+  },
+  {
+   "name": "Dropbox",
+   "slug": "DROPBOX",
+   "path": "/toolkits/dropbox.md"
+  },
+  {
+   "name": "Dub",
+   "slug": "DUB",
+   "path": "/toolkits/dub.md"
+  },
+  {
+   "name": "Dynamics 365",
+   "slug": "DYNAMICS365",
+   "path": "/toolkits/dynamics365.md"
+  },
+  {
+   "name": "Eventbrite",
+   "slug": "EVENTBRITE",
+   "path": "/toolkits/eventbrite.md"
+  },
+  {
+   "name": "Excel",
+   "slug": "EXCEL",
+   "path": "/toolkits/excel.md"
+  },
+  {
+   "name": "Exist",
+   "slug": "EXIST",
+   "path": "/toolkits/exist.md"
+  },
+  {
+   "name": "Facebook",
+   "slug": "FACEBOOK",
+   "path": "/toolkits/facebook.md"
+  },
+  {
+   "name": "Fathom",
+   "slug": "FATHOM",
+   "path": "/toolkits/fathom.md"
+  },
+  {
+   "name": "Figma",
+   "slug": "FIGMA",
+   "path": "/toolkits/figma.md"
+  },
+  {
+   "name": "Freeagent",
+   "slug": "FREEAGENT",
+   "path": "/toolkits/freeagent.md"
+  },
+  {
+   "name": "FreshBooks",
+   "slug": "FRESHBOOKS",
+   "path": "/toolkits/freshbooks.md"
+  },
+  {
+   "name": "GitHub",
+   "slug": "GITHUB",
+   "path": "/toolkits/github.md"
+  },
+  {
+   "name": "GitLab",
+   "slug": "GITLAB",
+   "path": "/toolkits/gitlab.md"
+  },
+  {
+   "name": "Gmail",
+   "slug": "GMAIL",
+   "path": "/toolkits/gmail.md"
+  },
+  {
+   "name": "Gong",
+   "slug": "GONG",
+   "path": "/toolkits/gong.md"
+  },
+  {
+   "name": "Google Ads",
+   "slug": "GOOGLEADS",
+   "path": "/toolkits/googleads.md"
+  },
+  {
+   "name": "Google AdSense",
+   "slug": "GOOGLE_ADSENSE",
+   "path": "/toolkits/google_adsense.md"
+  },
+  {
+   "name": "Google Analytics",
+   "slug": "GOOGLE_ANALYTICS",
+   "path": "/toolkits/google_analytics.md"
+  },
+  {
+   "name": "Google BigQuery",
+   "slug": "GOOGLEBIGQUERY",
+   "path": "/toolkits/googlebigquery.md"
+  },
+  {
+   "name": "Google Business Profile",
+   "slug": "GOOGLE_BUSINESS_PROFILE",
+   "path": "/toolkits/google_business_profile.md"
+  },
+  {
+   "name": "Google Calendar",
+   "slug": "GOOGLECALENDAR",
+   "path": "/toolkits/googlecalendar.md"
+  },
+  {
+   "name": "Google Classroom",
+   "slug": "GOOGLE_CLASSROOM",
+   "path": "/toolkits/google_classroom.md"
+  },
+  {
+   "name": "Google Docs",
+   "slug": "GOOGLEDOCS",
+   "path": "/toolkits/googledocs.md"
+  },
+  {
+   "name": "Google Drive",
+   "slug": "GOOGLEDRIVE",
+   "path": "/toolkits/googledrive.md"
+  },
+  {
+   "name": "Google Maps",
+   "slug": "GOOGLE_MAPS",
+   "path": "/toolkits/google_maps.md"
+  },
+  {
+   "name": "Google Meet",
+   "slug": "GOOGLEMEET",
+   "path": "/toolkits/googlemeet.md"
+  },
+  {
+   "name": "Google Photos",
+   "slug": "GOOGLEPHOTOS",
+   "path": "/toolkits/googlephotos.md"
+  },
+  {
+   "name": "Google Search Console",
+   "slug": "GOOGLE_SEARCH_CONSOLE",
+   "path": "/toolkits/google_search_console.md"
+  },
+  {
+   "name": "Google Sheets",
+   "slug": "GOOGLESHEETS",
+   "path": "/toolkits/googlesheets.md"
+  },
+  {
+   "name": "Google Slides",
+   "slug": "GOOGLESLIDES",
+   "path": "/toolkits/googleslides.md"
+  },
+  {
+   "name": "Google Super",
+   "slug": "GOOGLESUPER",
+   "path": "/toolkits/googlesuper.md"
+  },
+  {
+   "name": "Google Tasks",
+   "slug": "GOOGLETASKS",
+   "path": "/toolkits/googletasks.md"
+  },
+  {
+   "name": "Gorgias",
+   "slug": "GORGIAS",
+   "path": "/toolkits/gorgias.md"
+  },
+  {
+   "name": "Greenhouse",
+   "slug": "GREENHOUSE",
+   "path": "/toolkits/greenhouse.md"
+  },
+  {
+   "name": "Gumroad",
+   "slug": "GUMROAD",
+   "path": "/toolkits/gumroad.md"
+  },
+  {
+   "name": "Harvest",
+   "slug": "HARVEST",
+   "path": "/toolkits/harvest.md"
+  },
+  {
+   "name": "HubSpot",
+   "slug": "HUBSPOT",
+   "path": "/toolkits/hubspot.md"
+  },
+  {
+   "name": "Hugging Face",
+   "slug": "HUGGING_FACE",
+   "path": "/toolkits/hugging_face.md"
+  },
+  {
+   "name": "Instagram",
+   "slug": "INSTAGRAM",
+   "path": "/toolkits/instagram.md"
+  },
+  {
+   "name": "Intercom",
+   "slug": "INTERCOM",
+   "path": "/toolkits/intercom.md"
+  },
+  {
+   "name": "Jira",
+   "slug": "JIRA",
+   "path": "/toolkits/jira.md"
+  },
+  {
+   "name": "Kit",
+   "slug": "KIT",
+   "path": "/toolkits/kit.md"
+  },
+  {
+   "name": "Linear",
+   "slug": "LINEAR",
+   "path": "/toolkits/linear.md"
+  },
+  {
+   "name": "LinkedIn",
+   "slug": "LINKEDIN",
+   "path": "/toolkits/linkedin.md"
+  },
+  {
+   "name": "Linkhut",
+   "slug": "LINKHUT",
+   "path": "/toolkits/linkhut.md"
+  },
+  {
+   "name": "Mailchimp",
+   "slug": "MAILCHIMP",
+   "path": "/toolkits/mailchimp.md"
+  },
+  {
+   "name": "Meta Ads",
+   "slug": "METAADS",
+   "path": "/toolkits/metaads.md"
+  },
+  {
+   "name": "Microsoft 365",
+   "slug": "MICROSOFT_365",
+   "path": "/toolkits/microsoft_365.md"
+  },
+  {
+   "name": "Microsoft Bookings",
+   "slug": "MICROSOFT_BOOKINGS",
+   "path": "/toolkits/microsoft_bookings.md"
+  },
+  {
+   "name": "Microsoft Fabric",
+   "slug": "MICROSOFT_FABRIC",
+   "path": "/toolkits/microsoft_fabric.md"
+  },
+  {
+   "name": "Microsoft OneNote",
+   "slug": "ONENOTE",
+   "path": "/toolkits/onenote.md"
+  },
+  {
+   "name": "Microsoft Planner",
+   "slug": "MICROSOFT_PLANNER",
+   "path": "/toolkits/microsoft_planner.md"
+  },
+  {
+   "name": "Microsoft Power Bi",
+   "slug": "MICROSOFT_POWER_BI",
+   "path": "/toolkits/microsoft_power_bi.md"
+  },
+  {
+   "name": "Microsoft PowerPoint",
+   "slug": "MICROSOFT_POWERPOINT",
+   "path": "/toolkits/microsoft_powerpoint.md"
+  },
+  {
+   "name": "Microsoft Teams",
+   "slug": "MICROSOFT_TEAMS",
+   "path": "/toolkits/microsoft_teams.md"
+  },
+  {
+   "name": "Microsoft To Do",
+   "slug": "MICROSOFT_TODO",
+   "path": "/toolkits/microsoft_todo.md"
+  },
+  {
+   "name": "Microsoft Word",
+   "slug": "MICROSOFT_WORD",
+   "path": "/toolkits/microsoft_word.md"
+  },
+  {
+   "name": "Miro",
+   "slug": "MIRO",
+   "path": "/toolkits/miro.md"
+  },
+  {
+   "name": "Monday",
+   "slug": "MONDAY",
+   "path": "/toolkits/monday.md"
+  },
+  {
+   "name": "Moneybird",
+   "slug": "MONEYBIRD",
+   "path": "/toolkits/moneybird.md"
+  },
+  {
+   "name": "Mural",
+   "slug": "MURAL",
+   "path": "/toolkits/mural.md"
+  },
+  {
+   "name": "NotebookLM",
+   "slug": "NOTEBOOK_LM",
+   "path": "/toolkits/notebook_lm.md"
+  },
+  {
+   "name": "Notion",
+   "slug": "NOTION",
+   "path": "/toolkits/notion.md"
+  },
+  {
+   "name": "Omnisend",
+   "slug": "OMNISEND",
+   "path": "/toolkits/omnisend.md"
+  },
+  {
+   "name": "OneDrive",
+   "slug": "ONE_DRIVE",
+   "path": "/toolkits/one_drive.md"
+  },
+  {
+   "name": "Outlook",
+   "slug": "OUTLOOK",
+   "path": "/toolkits/outlook.md"
+  },
+  {
+   "name": "PagerDuty",
+   "slug": "PAGERDUTY",
+   "path": "/toolkits/pagerduty.md"
+  },
+  {
+   "name": "Pinterest",
+   "slug": "PINTEREST",
+   "path": "/toolkits/pinterest.md"
+  },
+  {
+   "name": "Pinterest Ads",
+   "slug": "PINTEREST_ADS",
+   "path": "/toolkits/pinterest_ads.md"
+  },
+  {
+   "name": "Prisma",
+   "slug": "PRISMA",
+   "path": "/toolkits/prisma.md"
+  },
+  {
+   "name": "Productboard",
+   "slug": "PRODUCTBOARD",
+   "path": "/toolkits/productboard.md"
+  },
+  {
+   "name": "Pushbullet",
+   "slug": "PUSHBULLET",
+   "path": "/toolkits/pushbullet.md"
+  },
+  {
+   "name": "QuickBooks",
+   "slug": "QUICKBOOKS",
+   "path": "/toolkits/quickbooks.md"
+  },
+  {
+   "name": "Reddit",
+   "slug": "REDDIT",
+   "path": "/toolkits/reddit.md"
+  },
+  {
+   "name": "Reddit Ads",
+   "slug": "REDDIT_ADS",
+   "path": "/toolkits/reddit_ads.md"
+  },
+  {
+   "name": "Resend",
+   "slug": "RESEND",
+   "path": "/toolkits/resend.md"
+  },
+  {
+   "name": "Roam",
+   "slug": "ROAM",
+   "path": "/toolkits/roam.md"
+  },
+  {
+   "name": "Salesforce",
+   "slug": "SALESFORCE",
+   "path": "/toolkits/salesforce.md"
+  },
+  {
+   "name": "Sentry",
+   "slug": "SENTRY",
+   "path": "/toolkits/sentry.md"
+  },
+  {
+   "name": "Servicem8",
+   "slug": "SERVICEM8",
+   "path": "/toolkits/servicem8.md"
+  },
+  {
+   "name": "SharePoint",
+   "slug": "SHARE_POINT",
+   "path": "/toolkits/share_point.md"
+  },
+  {
+   "name": "Shippo",
+   "slug": "SHIPPO",
+   "path": "/toolkits/shippo.md"
+  },
+  {
+   "name": "Slack",
+   "slug": "SLACK",
+   "path": "/toolkits/slack.md"
+  },
+  {
+   "name": "Slackbot",
+   "slug": "SLACKBOT",
+   "path": "/toolkits/slackbot.md"
+  },
+  {
+   "name": "Splitwise",
+   "slug": "SPLITWISE",
+   "path": "/toolkits/splitwise.md"
+  },
+  {
+   "name": "Square",
+   "slug": "SQUARE",
+   "path": "/toolkits/square.md"
+  },
+  {
+   "name": "Stack Exchange",
+   "slug": "STACK_EXCHANGE",
+   "path": "/toolkits/stack_exchange.md"
+  },
+  {
+   "name": "Stripe",
+   "slug": "STRIPE",
+   "path": "/toolkits/stripe.md"
+  },
+  {
+   "name": "Supabase",
+   "slug": "SUPABASE",
+   "path": "/toolkits/supabase.md"
+  },
+  {
+   "name": "Ticketmaster",
+   "slug": "TICKETMASTER",
+   "path": "/toolkits/ticketmaster.md"
+  },
+  {
+   "name": "Ticktick",
+   "slug": "TICKTICK",
+   "path": "/toolkits/ticktick.md"
+  },
+  {
+   "name": "TikTok Ads",
+   "slug": "TIKTOK_ADS",
+   "path": "/toolkits/tiktok_ads.md"
+  },
+  {
+   "name": "Timely",
+   "slug": "TIMELY",
+   "path": "/toolkits/timely.md"
+  },
+  {
+   "name": "Todoist",
+   "slug": "TODOIST",
+   "path": "/toolkits/todoist.md"
+  },
+  {
+   "name": "Trello",
+   "slug": "TRELLO",
+   "path": "/toolkits/trello.md"
+  },
+  {
+   "name": "Twitch",
+   "slug": "TWITCH",
+   "path": "/toolkits/twitch.md"
+  },
+  {
+   "name": "Typeform",
+   "slug": "TYPEFORM",
+   "path": "/toolkits/typeform.md"
+  },
+  {
+   "name": "WakaTime",
+   "slug": "WAKATIME",
+   "path": "/toolkits/wakatime.md"
+  },
+  {
+   "name": "Webex",
+   "slug": "WEBEX",
+   "path": "/toolkits/webex.md"
+  },
+  {
+   "name": "WhatsApp",
+   "slug": "WHATSAPP",
+   "path": "/toolkits/whatsapp.md"
+  },
+  {
+   "name": "Wrike",
+   "slug": "WRIKE",
+   "path": "/toolkits/wrike.md"
+  },
+  {
+   "name": "Yandex",
+   "slug": "YANDEX",
+   "path": "/toolkits/yandex.md"
+  },
+  {
+   "name": "YNAB",
+   "slug": "YNAB",
+   "path": "/toolkits/ynab.md"
+  },
+  {
+   "name": "YouTube",
+   "slug": "YOUTUBE",
+   "path": "/toolkits/youtube.md"
+  },
+  {
+   "name": "Zendesk",
+   "slug": "ZENDESK",
+   "path": "/toolkits/zendesk.md"
+  },
+  {
+   "name": "Zeplin",
+   "slug": "ZEPLIN",
+   "path": "/toolkits/zeplin.md"
+  },
+  {
+   "name": "Zoho",
+   "slug": "ZOHO",
+   "path": "/toolkits/zoho.md"
+  },
+  {
+   "name": "Zoho Bigin",
+   "slug": "ZOHO_BIGIN",
+   "path": "/toolkits/zoho_bigin.md"
+  },
+  {
+   "name": "Zoho Books",
+   "slug": "ZOHO_BOOKS",
+   "path": "/toolkits/zoho_books.md"
+  },
+  {
+   "name": "Zoho Desk",
+   "slug": "ZOHO_DESK",
+   "path": "/toolkits/zoho_desk.md"
+  },
+  {
+   "name": "Zoho Inventory",
+   "slug": "ZOHO_INVENTORY",
+   "path": "/toolkits/zoho_inventory.md"
+  },
+  {
+   "name": "Zoho Invoice",
+   "slug": "ZOHO_INVOICE",
+   "path": "/toolkits/zoho_invoice.md"
+  },
+  {
+   "name": "Zoho Mail",
+   "slug": "ZOHO_MAIL",
+   "path": "/toolkits/zoho_mail.md"
+  },
+  {
+   "name": "Zoho Sign",
+   "slug": "ZOHO_SIGN",
+   "path": "/toolkits/zoho_sign.md"
+  },
+  {
+   "name": "Zoho WorkDrive",
+   "slug": "ZOHO_WORK_DRIVE",
+   "path": "/toolkits/zoho_work_drive.md"
+  },
+  {
+   "name": "Zoom",
+   "slug": "ZOOM",
+   "path": "/toolkits/zoom.md"
+  }
+ ],
+ "bring_your_own_oauth": [
+  {
+   "name": "0xArchive MCP",
+   "slug": "0XARCHIVE_MCP",
+   "path": "/toolkits/0xarchive_mcp.md"
+  },
+  {
+   "name": "21RISK MCP",
+   "slug": "_21RISK_MCP",
+   "path": "/toolkits/_21risk_mcp.md"
+  },
+  {
+   "name": "21st MCP",
+   "slug": "21ST_MCP",
+   "path": "/toolkits/21st_mcp.md"
+  },
+  {
+   "name": "2Chat MCP",
+   "slug": "_2CHAT_MCP",
+   "path": "/toolkits/_2chat_mcp.md"
+  },
+  {
+   "name": "ActivitySmith MCP",
+   "slug": "ACTIVITYSMITH_MCP",
+   "path": "/toolkits/activitysmith_mcp.md"
+  },
+  {
+   "name": "Acuity Scheduling",
+   "slug": "ACUITY_SCHEDULING",
+   "path": "/toolkits/acuity_scheduling.md"
+  },
+  {
+   "name": "AdMakeAI MCP",
+   "slug": "ADMAKEAI_MCP",
+   "path": "/toolkits/admakeai_mcp.md"
+  },
+  {
+   "name": "Adobe Marketing Agent MCP",
+   "slug": "ADOBE_MARKETING_AGENT_MCP",
+   "path": "/toolkits/adobe_marketing_agent_mcp.md"
+  },
+  {
+   "name": "AdRoll",
+   "slug": "ADROLL",
+   "path": "/toolkits/adroll.md"
+  },
+  {
+   "name": "AeroLeads MCP",
+   "slug": "AEROLEADS_MCP",
+   "path": "/toolkits/aeroleads_mcp.md"
+  },
+  {
+   "name": "Affinda MCP",
+   "slug": "AFFINDA_MCP",
+   "path": "/toolkits/affinda_mcp.md"
+  },
+  {
+   "name": "Affinity",
+   "slug": "AFFINITY",
+   "path": "/toolkits/affinity.md"
+  },
+  {
+   "name": "Agency Handy MCP",
+   "slug": "AGENCYHANDY_MCP",
+   "path": "/toolkits/agencyhandy_mcp.md"
+  },
+  {
+   "name": "AgentMail MCP",
+   "slug": "AGENT_MAIL_MCP",
+   "path": "/toolkits/agent_mail_mcp.md"
+  },
+  {
+   "name": "Agenty MCP",
+   "slug": "AGENTY_MCP",
+   "path": "/toolkits/agenty_mcp.md"
+  },
+  {
+   "name": "Aha!",
+   "slug": "AHA",
+   "path": "/toolkits/aha.md"
+  },
+  {
+   "name": "Ahrefs",
+   "slug": "AHREFS",
+   "path": "/toolkits/ahrefs.md"
+  },
+  {
+   "name": "Ahrefs MCP",
+   "slug": "AHREFS_MCP",
+   "path": "/toolkits/ahrefs_mcp.md"
+  },
+  {
+   "name": "AI/ML API MCP",
+   "slug": "AI_ML_API_MCP",
+   "path": "/toolkits/ai_ml_api_mcp.md"
+  },
+  {
+   "name": "Aikido Security",
+   "slug": "AIKIDO",
+   "path": "/toolkits/aikido.md"
+  },
+  {
+   "name": "Airbridge MCP",
+   "slug": "AIRBRIDGE_MCP",
+   "path": "/toolkits/airbridge_mcp.md"
+  },
+  {
+   "name": "AirOps MCP",
+   "slug": "AIROPS_MCP",
+   "path": "/toolkits/airops_mcp.md"
+  },
+  {
+   "name": "Airtable MCP",
+   "slug": "AIRTABLE_MCP",
+   "path": "/toolkits/airtable_mcp.md"
+  },
+  {
+   "name": "Algomo MCP",
+   "slug": "ALGOMO_MCP",
+   "path": "/toolkits/algomo_mcp.md"
+  },
+  {
+   "name": "Alpaca",
+   "slug": "ALPACA",
+   "path": "/toolkits/alpaca.md"
+  },
+  {
+   "name": "Alpic MCP",
+   "slug": "ALPIC_MCP",
+   "path": "/toolkits/alpic_mcp.md"
+  },
+  {
+   "name": "AltText.ai MCP",
+   "slug": "ALTTEXT_AI_MCP",
+   "path": "/toolkits/alttext_ai_mcp.md"
+  },
+  {
+   "name": "Amplitude MCP",
+   "slug": "AMPLITUDE_MCP",
+   "path": "/toolkits/amplitude_mcp.md"
+  },
+  {
+   "name": "Anam MCP",
+   "slug": "ANAM_MCP",
+   "path": "/toolkits/anam_mcp.md"
+  },
+  {
+   "name": "Anaplan",
+   "slug": "ANAPLAN",
+   "path": "/toolkits/anaplan.md"
+  },
+  {
+   "name": "Anchor Browser MCP",
+   "slug": "ANCHOR_BROWSER_MCP",
+   "path": "/toolkits/anchor_browser_mcp.md"
+  },
+  {
+   "name": "AnnounceKit MCP",
+   "slug": "ANNOUNCEKIT_MCP",
+   "path": "/toolkits/announcekit_mcp.md"
+  },
+  {
+   "name": "Apify MCP",
+   "slug": "APIFY_MCP",
+   "path": "/toolkits/apify_mcp.md"
+  },
+  {
+   "name": "APIVerve MCP",
+   "slug": "APIVERVE_MCP",
+   "path": "/toolkits/apiverve_mcp.md"
+  },
+  {
+   "name": "Apollo MCP",
+   "slug": "APOLLO_MCP",
+   "path": "/toolkits/apollo_mcp.md"
+  },
+  {
+   "name": "Appwrite MCP",
+   "slug": "APPWRITE_MCP",
+   "path": "/toolkits/appwrite_mcp.md"
+  },
+  {
+   "name": "Arcjet MCP",
+   "slug": "ARCJET_MCP",
+   "path": "/toolkits/arcjet_mcp.md"
+  },
+  {
+   "name": "AssemblyAI MCP",
+   "slug": "ASSEMBLYAI_MCP",
+   "path": "/toolkits/assemblyai_mcp.md"
+  },
+  {
+   "name": "Atlassian MCP",
+   "slug": "ATLASSIAN_MCP",
+   "path": "/toolkits/atlassian_mcp.md"
+  },
+  {
+   "name": "Attio MCP",
+   "slug": "ATTIO_MCP",
+   "path": "/toolkits/attio_mcp.md"
+  },
+  {
+   "name": "AudD MCP",
+   "slug": "AUDD_MCP",
+   "path": "/toolkits/audd_mcp.md"
+  },
+  {
+   "name": "Audioscrape MCP",
+   "slug": "AUDIOSCRAPE_MCP",
+   "path": "/toolkits/audioscrape_mcp.md"
+  },
+  {
+   "name": "AWeber",
+   "slug": "AWEBER",
+   "path": "/toolkits/aweber.md"
+  },
+  {
+   "name": "Axiom MCP",
+   "slug": "AXIOM_MCP",
+   "path": "/toolkits/axiom_mcp.md"
+  },
+  {
+   "name": "Azure Blob Storage",
+   "slug": "AZURE_BLOB_STORAGE",
+   "path": "/toolkits/azure_blob_storage.md"
+  },
+  {
+   "name": "Azure DevOps",
+   "slug": "AZURE_DEVOPS",
+   "path": "/toolkits/azure_devops.md"
+  },
+  {
+   "name": "Azure Monitor Activity Log",
+   "slug": "AZURE_MONITOR_ACTIVITY_LOG",
+   "path": "/toolkits/azure_monitor_activity_log.md"
+  },
+  {
+   "name": "BambooHR",
+   "slug": "BAMBOOHR",
+   "path": "/toolkits/bamboohr.md"
+  },
+  {
+   "name": "BankConv MCP",
+   "slug": "BANKCONV_MCP",
+   "path": "/toolkits/bankconv_mcp.md"
+  },
+  {
+   "name": "Baserow MCP",
+   "slug": "BASEROW_MCP",
+   "path": "/toolkits/baserow_mcp.md"
+  },
+  {
+   "name": "Beatview MCP",
+   "slug": "BEATVIEW_MCP",
+   "path": "/toolkits/beatview_mcp.md"
+  },
+  {
+   "name": "beehiiv MCP",
+   "slug": "BEEHIIV_MCP",
+   "path": "/toolkits/beehiiv_mcp.md"
+  },
+  {
+   "name": "Beeminder",
+   "slug": "BEEMINDER",
+   "path": "/toolkits/beeminder.md"
+  },
+  {
+   "name": "Better Stack MCP",
+   "slug": "BETTER_STACK_MCP",
+   "path": "/toolkits/better_stack_mcp.md"
+  },
+  {
+   "name": "bexio",
+   "slug": "BEXIO",
+   "path": "/toolkits/bexio.md"
+  },
+  {
+   "name": "BigCommerce",
+   "slug": "BIGCOMMERCE",
+   "path": "/toolkits/bigcommerce.md"
+  },
+  {
+   "name": "BillingMart MCP",
+   "slug": "BILLINGMART_MCP",
+   "path": "/toolkits/billingmart_mcp.md"
+  },
+  {
+   "name": "Bird MCP",
+   "slug": "BIRD_MCP",
+   "path": "/toolkits/bird_mcp.md"
+  },
+  {
+   "name": "Bitly",
+   "slug": "BITLY",
+   "path": "/toolkits/bitly.md"
+  },
+  {
+   "name": "Bitquery MCP",
+   "slug": "BITQUERY_MCP",
+   "path": "/toolkits/bitquery_mcp.md"
+  },
+  {
+   "name": "Bitwarden",
+   "slug": "BITWARDEN",
+   "path": "/toolkits/bitwarden.md"
+  },
+  {
+   "name": "Blackboard",
+   "slug": "BLACKBOARD",
+   "path": "/toolkits/blackboard.md"
+  },
+  {
+   "name": "Blitz API MCP",
+   "slug": "BLITZ_API_MCP",
+   "path": "/toolkits/blitz_api_mcp.md"
+  },
+  {
+   "name": "Bluebox MCP",
+   "slug": "BLUEBOX_MCP",
+   "path": "/toolkits/bluebox_mcp.md"
+  },
+  {
+   "name": "Borneo",
+   "slug": "BORNEO",
+   "path": "/toolkits/borneo.md"
+  },
+  {
+   "name": "Box MCP",
+   "slug": "BOX_MCP",
+   "path": "/toolkits/box_mcp.md"
+  },
+  {
+   "name": "Braintrust MCP",
+   "slug": "BRAINTRUST_MCP",
+   "path": "/toolkits/braintrust_mcp.md"
+  },
+  {
+   "name": "Brevo",
+   "slug": "BREVO",
+   "path": "/toolkits/brevo.md"
+  },
+  {
+   "name": "Brex",
+   "slug": "BREX",
+   "path": "/toolkits/brex.md"
+  },
+  {
+   "name": "Bright Data MCP",
+   "slug": "BRIGHTDATA_MCP",
+   "path": "/toolkits/brightdata_mcp.md"
+  },
+  {
+   "name": "Buddy.Works",
+   "slug": "BUDDY_WORKS",
+   "path": "/toolkits/buddy_works.md"
+  },
+  {
+   "name": "Buffer",
+   "slug": "BUFFER",
+   "path": "/toolkits/buffer.md"
+  },
+  {
+   "name": "Calendly MCP",
+   "slug": "CALENDLY_MCP",
+   "path": "/toolkits/calendly_mcp.md"
+  },
+  {
+   "name": "Candid MCP",
+   "slug": "CANDID_MCP",
+   "path": "/toolkits/candid_mcp.md"
+  },
+  {
+   "name": "Canva MCP",
+   "slug": "CANVA_MCP",
+   "path": "/toolkits/canva_mcp.md"
+  },
+  {
+   "name": "Canvas",
+   "slug": "CANVAS",
+   "path": "/toolkits/canvas.md"
+  },
+  {
+   "name": "Carbon Voice MCP",
+   "slug": "CARBON_VOICE_MCP",
+   "path": "/toolkits/carbon_voice_mcp.md"
+  },
+  {
+   "name": "Carbone MCP",
+   "slug": "CARBONE_MCP",
+   "path": "/toolkits/carbone_mcp.md"
+  },
+  {
+   "name": "Cardboard MCP",
+   "slug": "CARDBOARD_MCP",
+   "path": "/toolkits/cardboard_mcp.md"
+  },
+  {
+   "name": "Carta",
+   "slug": "CARTA",
+   "path": "/toolkits/carta.md"
+  },
+  {
+   "name": "Cashfree MCP",
+   "slug": "CASHFREE_PAYMENTS_MCP",
+   "path": "/toolkits/cashfree_payments_mcp.md"
+  },
+  {
+   "name": "Ceramic MCP",
+   "slug": "CERAMIC_MCP",
+   "path": "/toolkits/ceramic_mcp.md"
+  },
+  {
+   "name": "ChartMogul MCP",
+   "slug": "CHARTMOGUL_MCP",
+   "path": "/toolkits/chartmogul_mcp.md"
+  },
+  {
+   "name": "Chatfuel MCP",
+   "slug": "CHATFUEL_MCP",
+   "path": "/toolkits/chatfuel_mcp.md"
+  },
+  {
+   "name": "Circleback MCP",
+   "slug": "CIRCLEBACK_MCP",
+   "path": "/toolkits/circleback_mcp.md"
+  },
+  {
+   "name": "Clarify MCP",
+   "slug": "CLARIFY_MCP",
+   "path": "/toolkits/clarify_mcp.md"
+  },
+  {
+   "name": "Clay MCP",
+   "slug": "CLAY_MCP",
+   "path": "/toolkits/clay_mcp.md"
+  },
+  {
+   "name": "Clerkfield MCP",
+   "slug": "CLERKFIELD_MCP",
+   "path": "/toolkits/clerkfield_mcp.md"
+  },
+  {
+   "name": "CleverReach",
+   "slug": "CLEVERREACH",
+   "path": "/toolkits/cleverreach.md"
+  },
+  {
+   "name": "ClickFunnels 2.0",
+   "slug": "CLICKFUNNELS",
+   "path": "/toolkits/clickfunnels.md"
+  },
+  {
+   "name": "ClickHouse MCP",
+   "slug": "CLICKHOUSE_MCP",
+   "path": "/toolkits/clickhouse_mcp.md"
+  },
+  {
+   "name": "ClickUp MCP",
+   "slug": "CLICKUP_MCP",
+   "path": "/toolkits/clickup_mcp.md"
+  },
+  {
+   "name": "Clientify MCP",
+   "slug": "CLIENTIFY_MCP",
+   "path": "/toolkits/clientify_mcp.md"
+  },
+  {
+   "name": "Clio Manage",
+   "slug": "CLIO_MANAGE",
+   "path": "/toolkits/clio_manage.md"
+  },
+  {
+   "name": "Clockify",
+   "slug": "CLOCKIFY",
+   "path": "/toolkits/clockify.md"
+  },
+  {
+   "name": "Close MCP",
+   "slug": "CLOSE_MCP",
+   "path": "/toolkits/close_mcp.md"
+  },
+  {
+   "name": "Cloud 66",
+   "slug": "CLOUD_66",
+   "path": "/toolkits/cloud_66.md"
+  },
+  {
+   "name": "Cloudflare MCP",
+   "slug": "CLOUDFLARE_MCP",
+   "path": "/toolkits/cloudflare_mcp.md"
+  },
+  {
+   "name": "Cloudinary Analysis MCP",
+   "slug": "CLOUDINARY_ANALYSIS_MCP",
+   "path": "/toolkits/cloudinary_analysis_mcp.md"
+  },
+  {
+   "name": "Clover",
+   "slug": "CLOVER",
+   "path": "/toolkits/clover.md"
+  },
+  {
+   "name": "Clueso MCP",
+   "slug": "CLUESO_MCP",
+   "path": "/toolkits/clueso_mcp.md"
+  },
+  {
+   "name": "Coinbase Agents MCP",
+   "slug": "COINBASE_AGENTS_MCP",
+   "path": "/toolkits/coinbase_agents_mcp.md"
+  },
+  {
+   "name": "Coinbase Wallet MCP",
+   "slug": "COINBASE_WALLET_MCP",
+   "path": "/toolkits/coinbase_wallet_mcp.md"
+  },
+  {
+   "name": "Commerce Layer",
+   "slug": "COMMERCE_LAYER",
+   "path": "/toolkits/commerce_layer.md"
+  },
+  {
+   "name": "Common Room MCP",
+   "slug": "COMMON_ROOM_MCP",
+   "path": "/toolkits/common_room_mcp.md"
+  },
+  {
+   "name": "Conqueror MCP",
+   "slug": "CONQUEROR_MCP",
+   "path": "/toolkits/conqueror_mcp.md"
+  },
+  {
+   "name": "Consensus MCP",
+   "slug": "CONSENSUS_MCP",
+   "path": "/toolkits/consensus_mcp.md"
+  },
+  {
+   "name": "Constant Contact",
+   "slug": "CONSTANT_CONTACT",
+   "path": "/toolkits/constant_contact.md"
+  },
+  {
+   "name": "Contacts+",
+   "slug": "CONTACTS_PLUS",
+   "path": "/toolkits/contacts_plus.md"
+  },
+  {
+   "name": "Contentful MCP",
+   "slug": "CONTENTFUL_MCP",
+   "path": "/toolkits/contentful_mcp.md"
+  },
+  {
+   "name": "Contentsquare MCP",
+   "slug": "CONTENTSQUARE_MCP",
+   "path": "/toolkits/contentsquare_mcp.md"
+  },
+  {
+   "name": "Coupa",
+   "slug": "COUPA",
+   "path": "/toolkits/coupa.md"
+  },
+  {
+   "name": "Cradl AI",
+   "slug": "CRADL_AI",
+   "path": "/toolkits/cradl_ai.md"
+  },
+  {
+   "name": "Craft MCP",
+   "slug": "CRAFT_MCP",
+   "path": "/toolkits/craft_mcp.md"
+  },
+  {
+   "name": "Creatify MCP",
+   "slug": "CREATIFY_MCP",
+   "path": "/toolkits/creatify_mcp.md"
+  },
+  {
+   "name": "Creatomate MCP",
+   "slug": "CREATOMATE_MCP",
+   "path": "/toolkits/creatomate_mcp.md"
+  },
+  {
+   "name": "CrowdStrike Falcon",
+   "slug": "CROWDSTRIKE_FALCON",
+   "path": "/toolkits/crowdstrike_falcon.md"
+  },
+  {
+   "name": "Customer.io MCP",
+   "slug": "CUSTOMERIO_MCP",
+   "path": "/toolkits/customerio_mcp.md"
+  },
+  {
+   "name": "Cypress MCP",
+   "slug": "CYPRESS_MCP",
+   "path": "/toolkits/cypress_mcp.md"
+  },
+  {
+   "name": "D2L Brightspace",
+   "slug": "D2LBRIGHTSPACE",
+   "path": "/toolkits/d2lbrightspace.md"
+  },
+  {
+   "name": "Data Galactica MCP",
+   "slug": "DATAGALACTICA_MCP",
+   "path": "/toolkits/datagalactica_mcp.md"
+  },
+  {
+   "name": "Databox MCP",
+   "slug": "DATABOX_MCP",
+   "path": "/toolkits/databox_mcp.md"
+  },
+  {
+   "name": "Databricks",
+   "slug": "DATABRICKS",
+   "path": "/toolkits/databricks.md"
+  },
+  {
+   "name": "Datadog",
+   "slug": "DATADOG",
+   "path": "/toolkits/datadog.md"
+  },
+  {
+   "name": "Datadog MCP",
+   "slug": "DATADOG_MCP",
+   "path": "/toolkits/datadog_mcp.md"
+  },
+  {
+   "name": "DataForB2B MCP",
+   "slug": "DATAFORB2B_MCP",
+   "path": "/toolkits/dataforb2b_mcp.md"
+  },
+  {
+   "name": "dbt Cloud",
+   "slug": "DBT_CLOUD",
+   "path": "/toolkits/dbt_cloud.md"
+  },
+  {
+   "name": "Deel",
+   "slug": "DEEL",
+   "path": "/toolkits/deel.md"
+  },
+  {
+   "name": "DeepL MCP",
+   "slug": "DEEPL_MCP",
+   "path": "/toolkits/deepl_mcp.md"
+  },
+  {
+   "name": "Deputy",
+   "slug": "DEPUTY",
+   "path": "/toolkits/deputy.md"
+  },
+  {
+   "name": "Descope MCP",
+   "slug": "DESCOPE_MCP",
+   "path": "/toolkits/descope_mcp.md"
+  },
+  {
+   "name": "Descript MCP",
+   "slug": "DESCRIPT_MCP",
+   "path": "/toolkits/descript_mcp.md"
+  },
+  {
+   "name": "Details MCP",
+   "slug": "DETAILS_MCP",
+   "path": "/toolkits/details_mcp.md"
+  },
+  {
+   "name": "Deutero MCP",
+   "slug": "DEUTERO_MCP",
+   "path": "/toolkits/deutero_mcp.md"
+  },
+  {
+   "name": "DevCycle",
+   "slug": "DEV_CYCLE",
+   "path": "/toolkits/dev_cycle.md"
+  },
+  {
+   "name": "DevCycle MCP",
+   "slug": "DEVCYCLE_MCP",
+   "path": "/toolkits/devcycle_mcp.md"
+  },
+  {
+   "name": "DigitalOcean",
+   "slug": "DIGITAL_OCEAN",
+   "path": "/toolkits/digital_ocean.md"
+  },
+  {
+   "name": "DigitalOcean MCP",
+   "slug": "DIGITALOCEAN_MCP",
+   "path": "/toolkits/digitalocean_mcp.md"
+  },
+  {
+   "name": "Disqus",
+   "slug": "DISQUS",
+   "path": "/toolkits/disqus.md"
+  },
+  {
+   "name": "DocsAutomator MCP",
+   "slug": "DOCSAUTOMATOR_MCP",
+   "path": "/toolkits/docsautomator_mcp.md"
+  },
+  {
+   "name": "DocuPost MCP",
+   "slug": "DOCUPOST_MCP",
+   "path": "/toolkits/docupost_mcp.md"
+  },
+  {
+   "name": "DocuSign",
+   "slug": "DOCUSIGN",
+   "path": "/toolkits/docusign.md"
+  },
+  {
+   "name": "DoneThat MCP",
+   "slug": "DONETHAT_MCP",
+   "path": "/toolkits/donethat_mcp.md"
+  },
+  {
+   "name": "Dribbble",
+   "slug": "DRIBBBLE",
+   "path": "/toolkits/dribbble.md"
+  },
+  {
+   "name": "Dropbox Sign",
+   "slug": "DROPBOX_SIGN",
+   "path": "/toolkits/dropbox_sign.md"
+  },
+  {
+   "name": "Dynatrace",
+   "slug": "DYNATRACE",
+   "path": "/toolkits/dynatrace.md"
+  },
+  {
+   "name": "Earnings Feed MCP",
+   "slug": "EARNINGSFEED_MCP",
+   "path": "/toolkits/earningsfeed_mcp.md"
+  },
+  {
+   "name": "Easy Email Verification MCP",
+   "slug": "EASY_EMAIL_VERIFICATION_MCP",
+   "path": "/toolkits/easy_email_verification_mcp.md"
+  },
+  {
+   "name": "eBay",
+   "slug": "EBAY",
+   "path": "/toolkits/ebay.md"
+  },
+  {
+   "name": "Educaplay MCP",
+   "slug": "EDUCAPLAY_MCP",
+   "path": "/toolkits/educaplay_mcp.md"
+  },
+  {
+   "name": "Egnyte",
+   "slug": "EGNYTE",
+   "path": "/toolkits/egnyte.md"
+  },
+  {
+   "name": "Elastic Email MCP",
+   "slug": "ELASTICEMAIL_MCP",
+   "path": "/toolkits/elasticemail_mcp.md"
+  },
+  {
+   "name": "Elead",
+   "slug": "ELEAD",
+   "path": "/toolkits/elead.md"
+  },
+  {
+   "name": "Elfsight MCP",
+   "slug": "ELFSIGHT_MCP",
+   "path": "/toolkits/elfsight_mcp.md"
+  },
+  {
+   "name": "Emelia MCP",
+   "slug": "EMELIA_MCP",
+   "path": "/toolkits/emelia_mcp.md"
+  },
+  {
+   "name": "Enhancv MCP",
+   "slug": "ENHANCV_MCP",
+   "path": "/toolkits/enhancv_mcp.md"
+  },
+  {
+   "name": "Epic Games",
+   "slug": "EPIC_GAMES",
+   "path": "/toolkits/epic_games.md"
+  },
+  {
+   "name": "Era Context MCP",
+   "slug": "ERA_CONTEXT_MCP",
+   "path": "/toolkits/era_context_mcp.md"
+  },
+  {
+   "name": "Eraser MCP",
+   "slug": "ERASER_MCP",
+   "path": "/toolkits/eraser_mcp.md"
+  },
+  {
+   "name": "Everhour MCP",
+   "slug": "EVERHOUR_MCP",
+   "path": "/toolkits/everhour_mcp.md"
+  },
+  {
+   "name": "Expo MCP",
+   "slug": "EXPO_MCP",
+   "path": "/toolkits/expo_mcp.md"
+  },
+  {
+   "name": "Extend MCP",
+   "slug": "EXTEND_MCP",
+   "path": "/toolkits/extend_mcp.md"
+  },
+  {
+   "name": "FairValid MCP",
+   "slug": "FAIRVALID_MCP",
+   "path": "/toolkits/fairvalid_mcp.md"
+  },
+  {
+   "name": "Fathom MCP",
+   "slug": "FATHOM_MCP",
+   "path": "/toolkits/fathom_mcp.md"
+  },
+  {
+   "name": "Fellow.ai MCP",
+   "slug": "FELLOW_AI_MCP",
+   "path": "/toolkits/fellow_ai_mcp.md"
+  },
+  {
+   "name": "Felt MCP",
+   "slug": "FELT_MCP",
+   "path": "/toolkits/felt_mcp.md"
+  },
+  {
+   "name": "Fever MCP",
+   "slug": "FEVER_MCP",
+   "path": "/toolkits/fever_mcp.md"
+  },
+  {
+   "name": "Financial Datasets AI MCP",
+   "slug": "FINANCIAL_DATASETS_AI_MCP",
+   "path": "/toolkits/financial_datasets_ai_mcp.md"
+  },
+  {
+   "name": "FineGuide MCP",
+   "slug": "FINEGUIDE_MCP",
+   "path": "/toolkits/fineguide_mcp.md"
+  },
+  {
+   "name": "FLORA MCP",
+   "slug": "FLORA_MCP",
+   "path": "/toolkits/flora_mcp.md"
+  },
+  {
+   "name": "Flowstep MCP",
+   "slug": "FLOWSTEP_MCP",
+   "path": "/toolkits/flowstep_mcp.md"
+  },
+  {
+   "name": "folk MCP",
+   "slug": "FOLK_MCP",
+   "path": "/toolkits/folk_mcp.md"
+  },
+  {
+   "name": "Follow Up Boss",
+   "slug": "FOLLOW_UP_BOSS",
+   "path": "/toolkits/follow_up_boss.md"
+  },
+  {
+   "name": "Formcarry MCP",
+   "slug": "FORMCARRY_MCP",
+   "path": "/toolkits/formcarry_mcp.md"
+  },
+  {
+   "name": "Fotor MCP",
+   "slug": "FOTOR_MCP",
+   "path": "/toolkits/fotor_mcp.md"
+  },
+  {
+   "name": "Frame.io V4",
+   "slug": "FRAME_IO_V4",
+   "path": "/toolkits/frame_io_v4.md"
+  },
+  {
+   "name": "Frameo MCP",
+   "slug": "FRAMEO_MCP",
+   "path": "/toolkits/frameo_mcp.md"
+  },
+  {
+   "name": "Framer MCP",
+   "slug": "FRAMER_MCP",
+   "path": "/toolkits/framer_mcp.md"
+  },
+  {
+   "name": "freee",
+   "slug": "FREEE",
+   "path": "/toolkits/freee.md"
+  },
+  {
+   "name": "Freshsales",
+   "slug": "FRESHSALES",
+   "path": "/toolkits/freshsales.md"
+  },
+  {
+   "name": "Front",
+   "slug": "FRONT",
+   "path": "/toolkits/front.md"
+  },
+  {
+   "name": "FuseAI MCP",
+   "slug": "FUSEAI_MCP",
+   "path": "/toolkits/fuseai_mcp.md"
+  },
+  {
+   "name": "Gagelist",
+   "slug": "GAGELIST",
+   "path": "/toolkits/gagelist.md"
+  },
+  {
+   "name": "Gender API MCP",
+   "slug": "GENDER_API_MCP",
+   "path": "/toolkits/gender_api_mcp.md"
+  },
+  {
+   "name": "GetResponse",
+   "slug": "GETRESPONSE",
+   "path": "/toolkits/getresponse.md"
+  },
+  {
+   "name": "GetResponse MCP",
+   "slug": "GETRESPONSE_MCP",
+   "path": "/toolkits/getresponse_mcp.md"
+  },
+  {
+   "name": "GitBook MCP",
+   "slug": "GITBOOK_MCP",
+   "path": "/toolkits/gitbook_mcp.md"
+  },
+  {
+   "name": "Glen MCP",
+   "slug": "GLEN_MCP",
+   "path": "/toolkits/glen_mcp.md"
+  },
+  {
+   "name": "Glide MCP",
+   "slug": "GLIDE_MCP",
+   "path": "/toolkits/glide_mcp.md"
+  },
+  {
+   "name": "GoCardless MCP",
+   "slug": "GOCARDLESS_MCP",
+   "path": "/toolkits/gocardless_mcp.md"
+  },
+  {
+   "name": "Google Admin",
+   "slug": "GOOGLE_ADMIN",
+   "path": "/toolkits/google_admin.md"
+  },
+  {
+   "name": "Google Apps Script",
+   "slug": "GOOGLE_APPS_SCRIPT",
+   "path": "/toolkits/google_apps_script.md"
+  },
+  {
+   "name": "Google Chat",
+   "slug": "GOOGLE_CHAT",
+   "path": "/toolkits/google_chat.md"
+  },
+  {
+   "name": "Google Cloud Console",
+   "slug": "GOOGLE_CLOUD_CONSOLE",
+   "path": "/toolkits/google_cloud_console.md"
+  },
+  {
+   "name": "Google Cloud Logging",
+   "slug": "GOOGLE_CLOUD_LOGGING",
+   "path": "/toolkits/google_cloud_logging.md"
+  },
+  {
+   "name": "Google Data Studio",
+   "slug": "GOOGLE_DATA_STUDIO",
+   "path": "/toolkits/google_data_studio.md"
+  },
+  {
+   "name": "Google Drive Activity",
+   "slug": "GOOGLE_DRIVE_ACTIVITY",
+   "path": "/toolkits/google_drive_activity.md"
+  },
+  {
+   "name": "Google Keep",
+   "slug": "GOOGLEKEEP",
+   "path": "/toolkits/googlekeep.md"
+  },
+  {
+   "name": "Google Merchant Center",
+   "slug": "GOOGLE_MERCHANT",
+   "path": "/toolkits/google_merchant.md"
+  },
+  {
+   "name": "Google Site Verification",
+   "slug": "GOOGLE_SITE_VERIFICATION",
+   "path": "/toolkits/google_site_verification.md"
+  },
+  {
+   "name": "Google Tag Manager",
+   "slug": "GOOGLE_TAG_MANAGER",
+   "path": "/toolkits/google_tag_manager.md"
+  },
+  {
+   "name": "Googlecontacts",
+   "slug": "GOOGLECONTACTS",
+   "path": "/toolkits/googlecontacts.md"
+  },
+  {
+   "name": "Googleforms",
+   "slug": "GOOGLEFORMS",
+   "path": "/toolkits/googleforms.md"
+  },
+  {
+   "name": "GoTo Training",
+   "slug": "GO_TO_TRAINING",
+   "path": "/toolkits/go_to_training.md"
+  },
+  {
+   "name": "Grafana Cloud MCP",
+   "slug": "GRAFANA_CLOUD_MCP",
+   "path": "/toolkits/grafana_cloud_mcp.md"
+  },
+  {
+   "name": "Granola MCP",
+   "slug": "GRANOLA_MCP",
+   "path": "/toolkits/granola_mcp.md"
+  },
+  {
+   "name": "Greptile MCP",
+   "slug": "GREPTILE_MCP",
+   "path": "/toolkits/greptile_mcp.md"
+  },
+  {
+   "name": "GrowthBook MCP",
+   "slug": "GROWTHBOOK_MCP",
+   "path": "/toolkits/growthbook_mcp.md"
+  },
+  {
+   "name": "GTmetrix MCP",
+   "slug": "GTMETRIX_MCP",
+   "path": "/toolkits/gtmetrix_mcp.md"
+  },
+  {
+   "name": "Gusto",
+   "slug": "GUSTO",
+   "path": "/toolkits/gusto.md"
+  },
+  {
+   "name": "HaloPSA",
+   "slug": "HALOPSA",
+   "path": "/toolkits/halopsa.md"
+  },
+  {
+   "name": "Hashnode MCP",
+   "slug": "HASHNODE_MCP",
+   "path": "/toolkits/hashnode_mcp.md"
+  },
+  {
+   "name": "HelixDB MCP",
+   "slug": "HELIXDB_MCP",
+   "path": "/toolkits/helixdb_mcp.md"
+  },
+  {
+   "name": "Help Scout",
+   "slug": "HELP_SCOUT",
+   "path": "/toolkits/help_scout.md"
+  },
+  {
+   "name": "Hex MCP",
+   "slug": "HEX_MCP",
+   "path": "/toolkits/hex_mcp.md"
+  },
+  {
+   "name": "Higgsfield MCP",
+   "slug": "HIGGSFIELD_MCP",
+   "path": "/toolkits/higgsfield_mcp.md"
+  },
+  {
+   "name": "HighLevel Agency",
+   "slug": "HIGHLEVEL_AGENCY",
+   "path": "/toolkits/highlevel_agency.md"
+  },
+  {
+   "name": "HighLevel Location",
+   "slug": "HIGHLEVEL_LOCATION",
+   "path": "/toolkits/highlevel_location.md"
+  },
+  {
+   "name": "Hjarni MCP",
+   "slug": "HJARNI_MCP",
+   "path": "/toolkits/hjarni_mcp.md"
+  },
+  {
+   "name": "Honeycomb MCP",
+   "slug": "HONEYCOMB_MCP",
+   "path": "/toolkits/honeycomb_mcp.md"
+  },
+  {
+   "name": "Hostinger MCP",
+   "slug": "HOSTINGER_MCP",
+   "path": "/toolkits/hostinger_mcp.md"
+  },
+  {
+   "name": "Hunter MCP",
+   "slug": "HUNTER_MCP",
+   "path": "/toolkits/hunter_mcp.md"
+  },
+  {
+   "name": "Hypotize MCP",
+   "slug": "HYPOTIZE_MCP",
+   "path": "/toolkits/hypotize_mcp.md"
+  },
+  {
+   "name": "Icons8 MCP",
+   "slug": "ICONS8_MCP",
+   "path": "/toolkits/icons8_mcp.md"
+  },
+  {
+   "name": "Ideogram MCP",
+   "slug": "IDEOGRAM_MCP",
+   "path": "/toolkits/ideogram_mcp.md"
+  },
+  {
+   "name": "Ignav Flights MCP",
+   "slug": "IGNAV_FLIGHTS_MCP",
+   "path": "/toolkits/ignav_flights_mcp.md"
+  },
+  {
+   "name": "Imejis.io MCP",
+   "slug": "IMEJIS_IO_MCP",
+   "path": "/toolkits/imejis_io_mcp.md"
+  },
+  {
+   "name": "Imply Polaris",
+   "slug": "IMPLY_POLARIS",
+   "path": "/toolkits/imply_polaris.md"
+  },
+  {
+   "name": "Infisical",
+   "slug": "INFISICAL",
+   "path": "/toolkits/infisical.md"
+  },
+  {
+   "name": "Instatus MCP",
+   "slug": "INSTATUS_MCP",
+   "path": "/toolkits/instatus_mcp.md"
+  },
+  {
+   "name": "Ironclad",
+   "slug": "IRONCLAD",
+   "path": "/toolkits/ironclad.md"
+  },
+  {
+   "name": "Jam MCP",
+   "slug": "JAM_MCP",
+   "path": "/toolkits/jam_mcp.md"
+  },
+  {
+   "name": "Jentic MCP",
+   "slug": "JENTIC_MCP",
+   "path": "/toolkits/jentic_mcp.md"
+  },
+  {
+   "name": "Jibble",
+   "slug": "JIBBLE",
+   "path": "/toolkits/jibble.md"
+  },
+  {
+   "name": "Jira Service Management",
+   "slug": "JIRA_SERVICE_MANAGEMENT",
+   "path": "/toolkits/jira_service_management.md"
+  },
+  {
+   "name": "Jobber",
+   "slug": "JOBBER",
+   "path": "/toolkits/jobber.md"
+  },
+  {
+   "name": "Judge.me",
+   "slug": "JUDGE_ME",
+   "path": "/toolkits/judge_me.md"
+  },
+  {
+   "name": "Kahoot MCP",
+   "slug": "KAHOOT_MCP",
+   "path": "/toolkits/kahoot_mcp.md"
+  },
+  {
+   "name": "Kajabi",
+   "slug": "KAJABI",
+   "path": "/toolkits/kajabi.md"
+  },
+  {
+   "name": "Kapso MCP",
+   "slug": "KAPSO_MCP",
+   "path": "/toolkits/kapso_mcp.md"
+  },
+  {
+   "name": "Kapwing MCP",
+   "slug": "KAPWING_MCP",
+   "path": "/toolkits/kapwing_mcp.md"
+  },
+  {
+   "name": "Keiki MCP",
+   "slug": "KEIKI_MCP",
+   "path": "/toolkits/keiki_mcp.md"
+  },
+  {
+   "name": "Kernel MCP",
+   "slug": "KERNEL_MCP",
+   "path": "/toolkits/kernel_mcp.md"
+  },
+  {
+   "name": "Kick",
+   "slug": "KICK",
+   "path": "/toolkits/kick.md"
+  },
+  {
+   "name": "Kintone REST",
+   "slug": "KINTONE_REST",
+   "path": "/toolkits/kintone_rest.md"
+  },
+  {
+   "name": "Klaviyo",
+   "slug": "KLAVIYO",
+   "path": "/toolkits/klaviyo.md"
+  },
+  {
+   "name": "Klaviyo MCP",
+   "slug": "KLAVIYO_MCP",
+   "path": "/toolkits/klaviyo_mcp.md"
+  },
+  {
+   "name": "Kommo",
+   "slug": "KOMMO",
+   "path": "/toolkits/kommo.md"
+  },
+  {
+   "name": "Kong Konnect MCP",
+   "slug": "KONGHQ_MCP",
+   "path": "/toolkits/konghq_mcp.md"
+  },
+  {
+   "name": "Krea MCP",
+   "slug": "KREA_MCP",
+   "path": "/toolkits/krea_mcp.md"
+  },
+  {
+   "name": "Kroger",
+   "slug": "KROGER",
+   "path": "/toolkits/kroger.md"
+  },
+  {
+   "name": "Kuliko AI MCP",
+   "slug": "KULIKO_MCP",
+   "path": "/toolkits/kuliko_mcp.md"
+  },
+  {
+   "name": "Lark",
+   "slug": "LARK",
+   "path": "/toolkits/lark.md"
+  },
+  {
+   "name": "LaunchDarkly",
+   "slug": "LAUNCH_DARKLY",
+   "path": "/toolkits/launch_darkly.md"
+  },
+  {
+   "name": "LaunchDarkly MCP",
+   "slug": "LAUNCH_DARKLY_MCP",
+   "path": "/toolkits/launch_darkly_mcp.md"
+  },
+  {
+   "name": "Lawmatics",
+   "slug": "LAWMATICS",
+   "path": "/toolkits/lawmatics.md"
+  },
+  {
+   "name": "Legal Data Hunter MCP",
+   "slug": "LEGAL_DATA_HUNTER_MCP",
+   "path": "/toolkits/legal_data_hunter_mcp.md"
+  },
+  {
+   "name": "Lever",
+   "slug": "LEVER",
+   "path": "/toolkits/lever.md"
+  },
+  {
+   "name": "Lightspeed Retail X-Series",
+   "slug": "LIGHTSPEED",
+   "path": "/toolkits/lightspeed.md"
+  },
+  {
+   "name": "LILT MCP",
+   "slug": "LILT_MCP",
+   "path": "/toolkits/lilt_mcp.md"
+  },
+  {
+   "name": "Linear MCP",
+   "slug": "LINEAR_MCP",
+   "path": "/toolkits/linear_mcp.md"
+  },
+  {
+   "name": "Linkedin Ads",
+   "slug": "LINKEDIN_ADS",
+   "path": "/toolkits/linkedin_ads.md"
+  },
+  {
+   "name": "Linkly MCP",
+   "slug": "LINKLY_MCP",
+   "path": "/toolkits/linkly_mcp.md"
+  },
+  {
+   "name": "Linode",
+   "slug": "LINODE",
+   "path": "/toolkits/linode.md"
+  },
+  {
+   "name": "LiveChat",
+   "slug": "LIVECHAT",
+   "path": "/toolkits/livechat.md"
+  },
+  {
+   "name": "Livestorm MCP",
+   "slug": "LIVESTORM_MCP",
+   "path": "/toolkits/livestorm_mcp.md"
+  },
+  {
+   "name": "LlamaIndex MCP",
+   "slug": "LLAMAINDEX_MCP",
+   "path": "/toolkits/llamaindex_mcp.md"
+  },
+  {
+   "name": "Lodgify",
+   "slug": "LODGIFY",
+   "path": "/toolkits/lodgify.md"
+  },
+  {
+   "name": "Logfire MCP",
+   "slug": "LOGFIRE_MCP",
+   "path": "/toolkits/logfire_mcp.md"
+  },
+  {
+   "name": "Logo.dev MCP",
+   "slug": "LOGO_DEV_MCP",
+   "path": "/toolkits/logo_dev_mcp.md"
+  },
+  {
+   "name": "LogRocket MCP",
+   "slug": "LOGROCKET_MCP",
+   "path": "/toolkits/logrocket_mcp.md"
+  },
+  {
+   "name": "Longbridge MCP",
+   "slug": "LONGBRIDGE_MCP",
+   "path": "/toolkits/longbridge_mcp.md"
+  },
+  {
+   "name": "LottieFiles MCP",
+   "slug": "LOTTIEFILES_MCP",
+   "path": "/toolkits/lottiefiles_mcp.md"
+  },
+  {
+   "name": "Lucid MCP",
+   "slug": "LUCID_MCP",
+   "path": "/toolkits/lucid_mcp.md"
+  },
+  {
+   "name": "LunarCrush MCP",
+   "slug": "LUNARCRUSH_MCP",
+   "path": "/toolkits/lunarcrush_mcp.md"
+  },
+  {
+   "name": "Magic Patterns MCP",
+   "slug": "MAGIC_PATTERNS_MCP",
+   "path": "/toolkits/magic_patterns_mcp.md"
+  },
+  {
+   "name": "Mailercloud MCP",
+   "slug": "MAILERCLOUD_MCP",
+   "path": "/toolkits/mailercloud_mcp.md"
+  },
+  {
+   "name": "MailUp",
+   "slug": "MAIL_UP",
+   "path": "/toolkits/mail_up.md"
+  },
+  {
+   "name": "MarcoPolo MCP",
+   "slug": "MARCOPOLO_MCP",
+   "path": "/toolkits/marcopolo_mcp.md"
+  },
+  {
+   "name": "Marky MCP",
+   "slug": "MYMARKY_MCP",
+   "path": "/toolkits/mymarky_mcp.md"
+  },
+  {
+   "name": "Matterport",
+   "slug": "MATTERPORT",
+   "path": "/toolkits/matterport.md"
+  },
+  {
+   "name": "MeisterTask",
+   "slug": "MEISTER_TASK",
+   "path": "/toolkits/meister_task.md"
+  },
+  {
+   "name": "Mem0 MCP",
+   "slug": "MEM0_MCP",
+   "path": "/toolkits/mem0_mcp.md"
+  },
+  {
+   "name": "Memelord MCP",
+   "slug": "MEMELORD_MCP",
+   "path": "/toolkits/memelord_mcp.md"
+  },
+  {
+   "name": "Mercury MCP",
+   "slug": "MERCURY_MCP",
+   "path": "/toolkits/mercury_mcp.md"
+  },
+  {
+   "name": "Metricool MCP",
+   "slug": "METRICOOL_MCP",
+   "path": "/toolkits/metricool_mcp.md"
+  },
+  {
+   "name": "Microsoft 365 Copilot",
+   "slug": "MICROSOFT_COPILOT",
+   "path": "/toolkits/microsoft_copilot.md"
+  },
+  {
+   "name": "Microsoft Advertising",
+   "slug": "MICROSOFT_ADVERTISING",
+   "path": "/toolkits/microsoft_advertising.md"
+  },
+  {
+   "name": "Microsoft Defender",
+   "slug": "MICROSOFT_DEFENDER",
+   "path": "/toolkits/microsoft_defender.md"
+  },
+  {
+   "name": "Microsoft Entra ID",
+   "slug": "MICROSOFT_ENTRA_ID",
+   "path": "/toolkits/microsoft_entra_id.md"
+  },
+  {
+   "name": "Microsoft Intune",
+   "slug": "MICROSOFT_INTUNE",
+   "path": "/toolkits/microsoft_intune.md"
+  },
+  {
+   "name": "Microsoft Purview",
+   "slug": "MICROSOFT_PURVIEW",
+   "path": "/toolkits/microsoft_purview.md"
+  },
+  {
+   "name": "Microsoft Sentinel",
+   "slug": "MICROSOFT_SENTINEL",
+   "path": "/toolkits/microsoft_sentinel.md"
+  },
+  {
+   "name": "Microsoft Viva Engage",
+   "slug": "MICROSOFT_VIVA_ENGAGE",
+   "path": "/toolkits/microsoft_viva_engage.md"
+  },
+  {
+   "name": "Midpage MCP",
+   "slug": "MIDPAGE_MCP",
+   "path": "/toolkits/midpage_mcp.md"
+  },
+  {
+   "name": "Mintlify MCP",
+   "slug": "MINTLIFY_MCP",
+   "path": "/toolkits/mintlify_mcp.md"
+  },
+  {
+   "name": "Mixpanel MCP",
+   "slug": "MIXPANEL_MCP",
+   "path": "/toolkits/mixpanel_mcp.md"
+  },
+  {
+   "name": "Mobbin MCP",
+   "slug": "MOBBIN_MCP",
+   "path": "/toolkits/mobbin_mcp.md"
+  },
+  {
+   "name": "Mobile Text Alerts MCP",
+   "slug": "MOBILE_TEXT_ALERTS_MCP",
+   "path": "/toolkits/mobile_text_alerts_mcp.md"
+  },
+  {
+   "name": "Modem MCP",
+   "slug": "MODEM_MCP",
+   "path": "/toolkits/modem_mcp.md"
+  },
+  {
+   "name": "Monday MCP",
+   "slug": "MONDAY_MCP",
+   "path": "/toolkits/monday_mcp.md"
+  },
+  {
+   "name": "Money Forward",
+   "slug": "MONEY_FORWARD",
+   "path": "/toolkits/money_forward.md"
+  },
+  {
+   "name": "MongoDB",
+   "slug": "MONGODB",
+   "path": "/toolkits/mongodb.md"
+  },
+  {
+   "name": "MongoDB MCP",
+   "slug": "MONGODB_MCP",
+   "path": "/toolkits/mongodb_mcp.md"
+  },
+  {
+   "name": "Morgen MCP",
+   "slug": "MORGEN_MCP",
+   "path": "/toolkits/morgen_mcp.md"
+  },
+  {
+   "name": "MotherDuck MCP",
+   "slug": "MOTHERDUCK_MCP",
+   "path": "/toolkits/motherduck_mcp.md"
+  },
+  {
+   "name": "Motion by Mosaic MCP",
+   "slug": "MOSAIC_MOTION_MCP",
+   "path": "/toolkits/mosaic_motion_mcp.md"
+  },
+  {
+   "name": "Mux MCP",
+   "slug": "MUX_MCP",
+   "path": "/toolkits/mux_mcp.md"
+  },
+  {
+   "name": "Navan",
+   "slug": "NAVAN",
+   "path": "/toolkits/navan.md"
+  },
+  {
+   "name": "Needle MCP",
+   "slug": "NEEDLE_MCP",
+   "path": "/toolkits/needle_mcp.md"
+  },
+  {
+   "name": "Neo4J",
+   "slug": "NEO4J",
+   "path": "/toolkits/neo4j.md"
+  },
+  {
+   "name": "Neon",
+   "slug": "NEON",
+   "path": "/toolkits/neon.md"
+  },
+  {
+   "name": "Neon MCP",
+   "slug": "NEON_MCP",
+   "path": "/toolkits/neon_mcp.md"
+  },
+  {
+   "name": "Netlify MCP",
+   "slug": "NETLIFY_MCP",
+   "path": "/toolkits/netlify_mcp.md"
+  },
+  {
+   "name": "Netsuite",
+   "slug": "NETSUITE",
+   "path": "/toolkits/netsuite.md"
+  },
+  {
+   "name": "NewsCatcher MCP",
+   "slug": "NEWSCATCHER_MCP",
+   "path": "/toolkits/newscatcher_mcp.md"
+  },
+  {
+   "name": "Nmbrs",
+   "slug": "NMBRS",
+   "path": "/toolkits/nmbrs.md"
+  },
+  {
+   "name": "NocoDB MCP",
+   "slug": "NOCODB_MCP",
+   "path": "/toolkits/nocodb_mcp.md"
+  },
+  {
+   "name": "Notion MCP",
+   "slug": "NOTION_MCP",
+   "path": "/toolkits/notion_mcp.md"
+  },
+  {
+   "name": "Notra MCP",
+   "slug": "USENOTRA_MCP",
+   "path": "/toolkits/usenotra_mcp.md"
+  },
+  {
+   "name": "Octagon MCP",
+   "slug": "OCTAGON_MCP",
+   "path": "/toolkits/octagon_mcp.md"
+  },
+  {
+   "name": "Oh Dear MCP",
+   "slug": "OHDEAR_MCP",
+   "path": "/toolkits/ohdear_mcp.md"
+  },
+  {
+   "name": "Onepage MCP",
+   "slug": "ONEPAGE_MCP",
+   "path": "/toolkits/onepage_mcp.md"
+  },
+  {
+   "name": "ONLYOFFICE DocSpace MCP",
+   "slug": "ONLYOFFICE_DOCSPACE_MCP",
+   "path": "/toolkits/onlyoffice_docspace_mcp.md"
+  },
+  {
+   "name": "OpenAlex MCP",
+   "slug": "OPENALEX_MCP",
+   "path": "/toolkits/openalex_mcp.md"
+  },
+  {
+   "name": "Openlayer MCP",
+   "slug": "OPENLAYER_MCP",
+   "path": "/toolkits/openlayer_mcp.md"
+  },
+  {
+   "name": "OpenRouter MCP",
+   "slug": "OPENROUTER_MCP",
+   "path": "/toolkits/openrouter_mcp.md"
+  },
+  {
+   "name": "OpenSEO MCP",
+   "slug": "OPENSEO_MCP",
+   "path": "/toolkits/openseo_mcp.md"
+  },
+  {
+   "name": "OpenTable",
+   "slug": "OPEN_TABLE",
+   "path": "/toolkits/open_table.md"
+  },
+  {
+   "name": "Opik MCP",
+   "slug": "OPIK_MCP",
+   "path": "/toolkits/opik_mcp.md"
+  },
+  {
+   "name": "Opper MCP",
+   "slug": "OPPER_MCP",
+   "path": "/toolkits/opper_mcp.md"
+  },
+  {
+   "name": "ORCID",
+   "slug": "ORCID",
+   "path": "/toolkits/orcid.md"
+  },
+  {
+   "name": "OrgX MCP",
+   "slug": "ORGX_MCP",
+   "path": "/toolkits/orgx_mcp.md"
+  },
+  {
+   "name": "Orshot MCP",
+   "slug": "ORSHOT_MCP",
+   "path": "/toolkits/orshot_mcp.md"
+  },
+  {
+   "name": "Otter.ai MCP",
+   "slug": "OTTER_AI_MCP",
+   "path": "/toolkits/otter_ai_mcp.md"
+  },
+  {
+   "name": "Outbound MCP",
+   "slug": "OUTBOUND_DEV_MCP",
+   "path": "/toolkits/outbound_dev_mcp.md"
+  },
+  {
+   "name": "Padlet MCP",
+   "slug": "PADLET_MCP",
+   "path": "/toolkits/padlet_mcp.md"
+  },
+  {
+   "name": "PandaDoc MCP",
+   "slug": "PANDADOC_MCP",
+   "path": "/toolkits/pandadoc_mcp.md"
+  },
+  {
+   "name": "Parallel Task MCP",
+   "slug": "PARALLEL_TASK_MCP",
+   "path": "/toolkits/parallel_task_mcp.md"
+  },
+  {
+   "name": "Park Graph MCP",
+   "slug": "PARK_GRAPH_MCP",
+   "path": "/toolkits/park_graph_mcp.md"
+  },
+  {
+   "name": "Parma",
+   "slug": "PARMA",
+   "path": "/toolkits/parma.md"
+  },
+  {
+   "name": "Particl MCP",
+   "slug": "PARTICL_MCP",
+   "path": "/toolkits/particl_mcp.md"
+  },
+  {
+   "name": "Paypal",
+   "slug": "PAYPAL",
+   "path": "/toolkits/paypal.md"
+  },
+  {
+   "name": "PayPal Zettle",
+   "slug": "ZETTLE",
+   "path": "/toolkits/zettle.md"
+  },
+  {
+   "name": "Peec AI MCP",
+   "slug": "PEEC_AI_MCP",
+   "path": "/toolkits/peec_ai_mcp.md"
+  },
+  {
+   "name": "Perigon MCP",
+   "slug": "PERIGON_MCP",
+   "path": "/toolkits/perigon_mcp.md"
+  },
+  {
+   "name": "Personio",
+   "slug": "PERSONIO",
+   "path": "/toolkits/personio.md"
+  },
+  {
+   "name": "Perspective AI MCP",
+   "slug": "GETPERSPECTIVE_MCP",
+   "path": "/toolkits/getperspective_mcp.md"
+  },
+  {
+   "name": "Photon MCP",
+   "slug": "PHOTON_MCP",
+   "path": "/toolkits/photon_mcp.md"
+  },
+  {
+   "name": "Picsart MCP",
+   "slug": "PICSART_MCP",
+   "path": "/toolkits/picsart_mcp.md"
+  },
+  {
+   "name": "Pinata MCP",
+   "slug": "PINATA_MCP",
+   "path": "/toolkits/pinata_mcp.md"
+  },
+  {
+   "name": "Pinecone",
+   "slug": "PINECONE",
+   "path": "/toolkits/pinecone.md"
+  },
+  {
+   "name": "PingOne",
+   "slug": "PINGONE",
+   "path": "/toolkits/pingone.md"
+  },
+  {
+   "name": "Pipedrive",
+   "slug": "PIPEDRIVE",
+   "path": "/toolkits/pipedrive.md"
+  },
+  {
+   "name": "Pixelbin MCP",
+   "slug": "PIXELBIN_MCP",
+   "path": "/toolkits/pixelbin_mcp.md"
+  },
+  {
+   "name": "Plaid MCP",
+   "slug": "PLAID_MCP",
+   "path": "/toolkits/plaid_mcp.md"
+  },
+  {
+   "name": "Plain MCP",
+   "slug": "PLAIN_MCP",
+   "path": "/toolkits/plain_mcp.md"
+  },
+  {
+   "name": "PlanetScale",
+   "slug": "PLANETSCALE",
+   "path": "/toolkits/planetscale.md"
+  },
+  {
+   "name": "Podio",
+   "slug": "PODIO",
+   "path": "/toolkits/podio.md"
+  },
+  {
+   "name": "Polar",
+   "slug": "POLAR",
+   "path": "/toolkits/polar.md"
+  },
+  {
+   "name": "Portant MCP",
+   "slug": "PORTANT_MCP",
+   "path": "/toolkits/portant_mcp.md"
+  },
+  {
+   "name": "Porter MCP",
+   "slug": "PORTER_MCP",
+   "path": "/toolkits/porter_mcp.md"
+  },
+  {
+   "name": "PostHog MCP",
+   "slug": "POSTHOG_MCP",
+   "path": "/toolkits/posthog_mcp.md"
+  },
+  {
+   "name": "Postman MCP",
+   "slug": "POSTMAN_MCP",
+   "path": "/toolkits/postman_mcp.md"
+  },
+  {
+   "name": "PredictLeads MCP",
+   "slug": "PREDICTLEADS_MCP",
+   "path": "/toolkits/predictleads_mcp.md"
+  },
+  {
+   "name": "Printful",
+   "slug": "PRINTFUL",
+   "path": "/toolkits/printful.md"
+  },
+  {
+   "name": "Process Street MCP",
+   "slug": "PROCESS_STREET_MCP",
+   "path": "/toolkits/process_street_mcp.md"
+  },
+  {
+   "name": "Procore Company Admin",
+   "slug": "PROCORE_COMPANY_ADMIN",
+   "path": "/toolkits/procore_company_admin.md"
+  },
+  {
+   "name": "Procore Core",
+   "slug": "PROCORE_CORE",
+   "path": "/toolkits/procore_core.md"
+  },
+  {
+   "name": "Procore Field Operations",
+   "slug": "PROCORE_FIELD_OPERATIONS",
+   "path": "/toolkits/procore_field_operations.md"
+  },
+  {
+   "name": "Procore Financials",
+   "slug": "PROCORE_FINANCIALS",
+   "path": "/toolkits/procore_financials.md"
+  },
+  {
+   "name": "Procore Preconstruction",
+   "slug": "PROCORE_PRECONSTRUCTION",
+   "path": "/toolkits/procore_preconstruction.md"
+  },
+  {
+   "name": "Procore Project Documents",
+   "slug": "PROCORE_PROJECT_DOCUMENTS",
+   "path": "/toolkits/procore_project_documents.md"
+  },
+  {
+   "name": "Procore Quality & Safety",
+   "slug": "PROCORE_QUALITY_SAFETY",
+   "path": "/toolkits/procore_quality_safety.md"
+  },
+  {
+   "name": "Procore Resource Management",
+   "slug": "PROCORE_RESOURCE_MANAGEMENT",
+   "path": "/toolkits/procore_resource_management.md"
+  },
+  {
+   "name": "Product Hunt",
+   "slug": "PRODUCT_HUNT",
+   "path": "/toolkits/product_hunt.md"
+  },
+  {
+   "name": "Product Hunt MCP",
+   "slug": "PRODUCT_HUNT_MCP",
+   "path": "/toolkits/product_hunt_mcp.md"
+  },
+  {
+   "name": "Productboard MCP",
+   "slug": "PRODUCTBOARD_MCP",
+   "path": "/toolkits/productboard_mcp.md"
+  },
+  {
+   "name": "ProductNow MCP",
+   "slug": "PRODUCTNOW_MCP",
+   "path": "/toolkits/productnow_mcp.md"
+  },
+  {
+   "name": "Pylon MCP",
+   "slug": "PYLON_MCP",
+   "path": "/toolkits/pylon_mcp.md"
+  },
+  {
+   "name": "QuickNode MCP",
+   "slug": "QUICKNODE_MCP",
+   "path": "/toolkits/quicknode_mcp.md"
+  },
+  {
+   "name": "Quire",
+   "slug": "QUIRE",
+   "path": "/toolkits/quire.md"
+  },
+  {
+   "name": "Quire MCP",
+   "slug": "QUIRE_MCP",
+   "path": "/toolkits/quire_mcp.md"
+  },
+  {
+   "name": "Quo MCP",
+   "slug": "QUO_MCP",
+   "path": "/toolkits/quo_mcp.md"
+  },
+  {
+   "name": "Railway",
+   "slug": "RAILWAY",
+   "path": "/toolkits/railway.md"
+  },
+  {
+   "name": "Railway MCP",
+   "slug": "RAILWAY_MCP",
+   "path": "/toolkits/railway_mcp.md"
+  },
+  {
+   "name": "Ramp",
+   "slug": "RAMP",
+   "path": "/toolkits/ramp.md"
+  },
+  {
+   "name": "Ramp MCP",
+   "slug": "RAMP_MCP",
+   "path": "/toolkits/ramp_mcp.md"
+  },
+  {
+   "name": "Razorpay",
+   "slug": "RAZORPAY",
+   "path": "/toolkits/razorpay.md"
+  },
+  {
+   "name": "RD Station Marketing",
+   "slug": "RD_STATION_MARKETING",
+   "path": "/toolkits/rd_station_marketing.md"
+  },
+  {
+   "name": "Read AI MCP",
+   "slug": "READ_AI_MCP",
+   "path": "/toolkits/read_ai_mcp.md"
+  },
+  {
+   "name": "Rebrandly",
+   "slug": "REBRANDLY",
+   "path": "/toolkits/rebrandly.md"
+  },
+  {
+   "name": "Recraft MCP",
+   "slug": "RECRAFT_MCP",
+   "path": "/toolkits/recraft_mcp.md"
+  },
+  {
+   "name": "Recruitee",
+   "slug": "RECRUITEE",
+   "path": "/toolkits/recruitee.md"
+  },
+  {
+   "name": "Reloadly",
+   "slug": "RELOADLY",
+   "path": "/toolkits/reloadly.md"
+  },
+  {
+   "name": "Resend MCP",
+   "slug": "RESEND_MCP",
+   "path": "/toolkits/resend_mcp.md"
+  },
+  {
+   "name": "Rillet",
+   "slug": "RILLET",
+   "path": "/toolkits/rillet.md"
+  },
+  {
+   "name": "Roblox",
+   "slug": "ROBLOX",
+   "path": "/toolkits/roblox.md"
+  },
+  {
+   "name": "Roboflow MCP",
+   "slug": "ROBOFLOW_MCP",
+   "path": "/toolkits/roboflow_mcp.md"
+  },
+  {
+   "name": "Rootly MCP",
+   "slug": "ROOTLY_MCP",
+   "path": "/toolkits/rootly_mcp.md"
+  },
+  {
+   "name": "Sage Intacct",
+   "slug": "SAGE_INTACCT",
+   "path": "/toolkits/sage_intacct.md"
+  },
+  {
+   "name": "Salesforce Data 360",
+   "slug": "SALESFORCE_DATA_360",
+   "path": "/toolkits/salesforce_data_360.md"
+  },
+  {
+   "name": "Salesforce Service Cloud",
+   "slug": "SALESFORCE_SERVICE_CLOUD",
+   "path": "/toolkits/salesforce_service_cloud.md"
+  },
+  {
+   "name": "Sanity MCP",
+   "slug": "SANITY_MCP",
+   "path": "/toolkits/sanity_mcp.md"
+  },
+  {
+   "name": "SavvyCal",
+   "slug": "SAVVYCAL",
+   "path": "/toolkits/savvycal.md"
+  },
+  {
+   "name": "Scheduleonce",
+   "slug": "SCHEDULEONCE",
+   "path": "/toolkits/scheduleonce.md"
+  },
+  {
+   "name": "Schedulin MCP",
+   "slug": "SCHEDULIN_MCP",
+   "path": "/toolkits/schedulin_mcp.md"
+  },
+  {
+   "name": "Scorecard MCP",
+   "slug": "SCORECARD_MCP",
+   "path": "/toolkits/scorecard_mcp.md"
+  },
+  {
+   "name": "Search Atlas MCP",
+   "slug": "SEARCHATLAS_MCP",
+   "path": "/toolkits/searchatlas_mcp.md"
+  },
+  {
+   "name": "Search1API MCP",
+   "slug": "SEARCH1API_MCP",
+   "path": "/toolkits/search1api_mcp.md"
+  },
+  {
+   "name": "SearchAPI MCP",
+   "slug": "SEARCHAPI_MCP",
+   "path": "/toolkits/searchapi_mcp.md"
+  },
+  {
+   "name": "Sellfy MCP",
+   "slug": "SELLFY_MCP",
+   "path": "/toolkits/sellfy_mcp.md"
+  },
+  {
+   "name": "Semrush MCP",
+   "slug": "SEMRUSH_MCP",
+   "path": "/toolkits/semrush_mcp.md"
+  },
+  {
+   "name": "Sendloop",
+   "slug": "SENDLOOP",
+   "path": "/toolkits/sendloop.md"
+  },
+  {
+   "name": "SendPulse",
+   "slug": "SEND_PULSE",
+   "path": "/toolkits/send_pulse.md"
+  },
+  {
+   "name": "Sentry MCP",
+   "slug": "SENTRY_MCP",
+   "path": "/toolkits/sentry_mcp.md"
+  },
+  {
+   "name": "Serpstat MCP",
+   "slug": "SERPSTAT_MCP",
+   "path": "/toolkits/serpstat_mcp.md"
+  },
+  {
+   "name": "ServiceM8 MCP",
+   "slug": "SERVICEM8_MCP",
+   "path": "/toolkits/servicem8_mcp.md"
+  },
+  {
+   "name": "ServiceNow",
+   "slug": "SERVICENOW",
+   "path": "/toolkits/servicenow.md"
+  },
+  {
+   "name": "ServiceTitan",
+   "slug": "SERVICETITAN",
+   "path": "/toolkits/servicetitan.md"
+  },
+  {
+   "name": "SharePoint Graph",
+   "slug": "SHAREPOINT_GRAPH",
+   "path": "/toolkits/sharepoint_graph.md"
+  },
+  {
+   "name": "Shipeasy MCP",
+   "slug": "SHIPEASY_MCP",
+   "path": "/toolkits/shipeasy_mcp.md"
+  },
+  {
+   "name": "Shopify",
+   "slug": "SHOPIFY",
+   "path": "/toolkits/shopify.md"
+  },
+  {
+   "name": "Shotlane MCP",
+   "slug": "SHOTLANE_MCP",
+   "path": "/toolkits/shotlane_mcp.md"
+  },
+  {
+   "name": "Sideshow MCP",
+   "slug": "SIDESHOW_MCP",
+   "path": "/toolkits/sideshow_mcp.md"
+  },
+  {
+   "name": "Signeasy",
+   "slug": "SIGNEASY",
+   "path": "/toolkits/signeasy.md"
+  },
+  {
+   "name": "SignNow",
+   "slug": "SIGN_NOW",
+   "path": "/toolkits/sign_now.md"
+  },
+  {
+   "name": "SignWith MCP",
+   "slug": "SIGNWITH_MCP",
+   "path": "/toolkits/signwith_mcp.md"
+  },
+  {
+   "name": "SimpleLocalize MCP",
+   "slug": "SIMPLELOCALIZE_MCP",
+   "path": "/toolkits/simplelocalize_mcp.md"
+  },
+  {
+   "name": "Simplescraper MCP",
+   "slug": "SIMPLESCRAPER_MCP",
+   "path": "/toolkits/simplescraper_mcp.md"
+  },
+  {
+   "name": "SingularityApp MCP",
+   "slug": "SINGULARITYAPP_MCP",
+   "path": "/toolkits/singularityapp_mcp.md"
+  },
+  {
+   "name": "Site24x7",
+   "slug": "SITE24X7",
+   "path": "/toolkits/site24x7.md"
+  },
+  {
+   "name": "Slite MCP",
+   "slug": "SLITE_MCP",
+   "path": "/toolkits/slite_mcp.md"
+  },
+  {
+   "name": "Smartsheet",
+   "slug": "SMARTSHEET",
+   "path": "/toolkits/smartsheet.md"
+  },
+  {
+   "name": "Smokeball",
+   "slug": "SMOKEBALL",
+   "path": "/toolkits/smokeball.md"
+  },
+  {
+   "name": "Snapchat",
+   "slug": "SNAPCHAT",
+   "path": "/toolkits/snapchat.md"
+  },
+  {
+   "name": "SnapRender MCP",
+   "slug": "SNAPRENDER_MCP",
+   "path": "/toolkits/snaprender_mcp.md"
+  },
+  {
+   "name": "Snitcher MCP",
+   "slug": "SNITCHER_MCP",
+   "path": "/toolkits/snitcher_mcp.md"
+  },
+  {
+   "name": "Snowflake",
+   "slug": "SNOWFLAKE",
+   "path": "/toolkits/snowflake.md"
+  },
+  {
+   "name": "Snyk",
+   "slug": "SNYK",
+   "path": "/toolkits/snyk.md"
+  },
+  {
+   "name": "Sophos Central",
+   "slug": "SOPHOS_CENTRAL",
+   "path": "/toolkits/sophos_central.md"
+  },
+  {
+   "name": "SoundCloud",
+   "slug": "SOUNDCLOUD",
+   "path": "/toolkits/soundcloud.md"
+  },
+  {
+   "name": "Spider MCP",
+   "slug": "SPIDER_MCP",
+   "path": "/toolkits/spider_mcp.md"
+  },
+  {
+   "name": "Splice MCP",
+   "slug": "SPLICE_MCP",
+   "path": "/toolkits/splice_mcp.md"
+  },
+  {
+   "name": "Spotify",
+   "slug": "SPOTIFY",
+   "path": "/toolkits/spotify.md"
+  },
+  {
+   "name": "Spreaker",
+   "slug": "SPREAKER",
+   "path": "/toolkits/spreaker.md"
+  },
+  {
+   "name": "Sprout Social",
+   "slug": "SPROUT_SOCIAL",
+   "path": "/toolkits/sprout_social.md"
+  },
+  {
+   "name": "Squarespace",
+   "slug": "SQUARESPACE",
+   "path": "/toolkits/squarespace.md"
+  },
+  {
+   "name": "Starcovery MCP",
+   "slug": "STARCOVERY_MCP",
+   "path": "/toolkits/starcovery_mcp.md"
+  },
+  {
+   "name": "Statsig MCP",
+   "slug": "STATSIG_MCP",
+   "path": "/toolkits/statsig_mcp.md"
+  },
+  {
+   "name": "Storyblok",
+   "slug": "STORYBLOK",
+   "path": "/toolkits/storyblok.md"
+  },
+  {
+   "name": "Stripe MCP",
+   "slug": "STRIPE_MCP",
+   "path": "/toolkits/stripe_mcp.md"
+  },
+  {
+   "name": "Stytch MCP",
+   "slug": "STYTCH_MCP",
+   "path": "/toolkits/stytch_mcp.md"
+  },
+  {
+   "name": "Suno MCP",
+   "slug": "SUNO_MCP",
+   "path": "/toolkits/suno_mcp.md"
+  },
+  {
+   "name": "Supabase MCP",
+   "slug": "SUPABASE_MCP",
+   "path": "/toolkits/supabase_mcp.md"
+  },
+  {
+   "name": "Supabase Read MCP",
+   "slug": "SUPABASE_READ_MCP",
+   "path": "/toolkits/supabase_read_mcp.md"
+  },
+  {
+   "name": "Supadata MCP",
+   "slug": "SUPADATA_MCP",
+   "path": "/toolkits/supadata_mcp.md"
+  },
+  {
+   "name": "Superhuman Docs MCP",
+   "slug": "SUPERHUMAN_DOCS_MCP",
+   "path": "/toolkits/superhuman_docs_mcp.md"
+  },
+  {
+   "name": "SurveyMonkey",
+   "slug": "SURVEY_MONKEY",
+   "path": "/toolkits/survey_monkey.md"
+  },
+  {
+   "name": "Survicate MCP",
+   "slug": "SURVICATE_MCP",
+   "path": "/toolkits/survicate_mcp.md"
+  },
+  {
+   "name": "Synthesize Bio MCP",
+   "slug": "SYNTHESIZE_BIO_MCP",
+   "path": "/toolkits/synthesize_bio_mcp.md"
+  },
+  {
+   "name": "Tally",
+   "slug": "TALLY",
+   "path": "/toolkits/tally.md"
+  },
+  {
+   "name": "Tally MCP",
+   "slug": "TALLY_MCP",
+   "path": "/toolkits/tally_mcp.md"
+  },
+  {
+   "name": "Tavily MCP",
+   "slug": "TAVILY_MCP",
+   "path": "/toolkits/tavily_mcp.md"
+  },
+  {
+   "name": "Teamleader Focus",
+   "slug": "TEAMLEADER",
+   "path": "/toolkits/teamleader.md"
+  },
+  {
+   "name": "Templated MCP",
+   "slug": "TEMPLATED_MCP",
+   "path": "/toolkits/templated_mcp.md"
+  },
+  {
+   "name": "TheirStack MCP",
+   "slug": "THEIRSTACK_MCP",
+   "path": "/toolkits/theirstack_mcp.md"
+  },
+  {
+   "name": "ThoughtSpot Spotter MCP",
+   "slug": "THOUGHTSPOT_SPOTTER_MCP",
+   "path": "/toolkits/thoughtspot_spotter_mcp.md"
+  },
+  {
+   "name": "Threads",
+   "slug": "THREADS",
+   "path": "/toolkits/threads.md"
+  },
+  {
+   "name": "ThunderPhone MCP",
+   "slug": "THUNDERPHONE_MCP",
+   "path": "/toolkits/thunderphone_mcp.md"
+  },
+  {
+   "name": "Ticket Tailor MCP",
+   "slug": "TICKET_TAILOR_MCP",
+   "path": "/toolkits/ticket_tailor_mcp.md"
+  },
+  {
+   "name": "Ticketdesk AI MCP",
+   "slug": "TICKETDESK_MCP",
+   "path": "/toolkits/ticketdesk_mcp.md"
+  },
+  {
+   "name": "TIDAL",
+   "slug": "TIDAL",
+   "path": "/toolkits/tidal.md"
+  },
+  {
+   "name": "Tiktok",
+   "slug": "TIKTOK",
+   "path": "/toolkits/tiktok.md"
+  },
+  {
+   "name": "TinyFish MCP",
+   "slug": "TINYFISH_MCP",
+   "path": "/toolkits/tinyfish_mcp.md"
+  },
+  {
+   "name": "Tipalti",
+   "slug": "TIPALTI",
+   "path": "/toolkits/tipalti.md"
+  },
+  {
+   "name": "Todoist MCP",
+   "slug": "TODOIST_MCP",
+   "path": "/toolkits/todoist_mcp.md"
+  },
+  {
+   "name": "Toneden",
+   "slug": "TONEDEN",
+   "path": "/toolkits/toneden.md"
+  },
+  {
+   "name": "Transifex MCP",
+   "slug": "TRANSIFEX_MCP",
+   "path": "/toolkits/transifex_mcp.md"
+  },
+  {
+   "name": "Trello MCP",
+   "slug": "TRELLO_MCP",
+   "path": "/toolkits/trello_mcp.md"
+  },
+  {
+   "name": "Trellus MCP",
+   "slug": "TRELLUS_MCP",
+   "path": "/toolkits/trellus_mcp.md"
+  },
+  {
+   "name": "TrueList MCP",
+   "slug": "TRUELIST_MCP",
+   "path": "/toolkits/truelist_mcp.md"
+  },
+  {
+   "name": "TruthScan MCP",
+   "slug": "TRUTHSCAN_MCP",
+   "path": "/toolkits/truthscan_mcp.md"
+  },
+  {
+   "name": "Twelve Data MCP",
+   "slug": "TWELVE_DATA_MCP",
+   "path": "/toolkits/twelve_data_mcp.md"
+  },
+  {
+   "name": "Twilio",
+   "slug": "TWILIO",
+   "path": "/toolkits/twilio.md"
+  },
+  {
+   "name": "Twitter",
+   "slug": "TWITTER",
+   "path": "/toolkits/twitter.md"
+  },
+  {
+   "name": "Typeform MCP",
+   "slug": "TYPEFORM_MCP",
+   "path": "/toolkits/typeform_mcp.md"
+  },
+  {
+   "name": "Typefully MCP",
+   "slug": "TYPEFULLY_MCP",
+   "path": "/toolkits/typefully_mcp.md"
+  },
+  {
+   "name": "Uku MCP",
+   "slug": "UKU_MCP",
+   "path": "/toolkits/uku_mcp.md"
+  },
+  {
+   "name": "Unbounce MCP",
+   "slug": "UNBOUNCE_MCP",
+   "path": "/toolkits/unbounce_mcp.md"
+  },
+  {
+   "name": "Universe",
+   "slug": "UNIVERSE",
+   "path": "/toolkits/universe.md"
+  },
+  {
+   "name": "Unkey MCP",
+   "slug": "UNKEY_MCP",
+   "path": "/toolkits/unkey_mcp.md"
+  },
+  {
+   "name": "Unsplash",
+   "slug": "UNSPLASH",
+   "path": "/toolkits/unsplash.md"
+  },
+  {
+   "name": "Unstoppable Domains MCP",
+   "slug": "UNSTOPPABLEDOMAINS_MCP",
+   "path": "/toolkits/unstoppabledomains_mcp.md"
+  },
+  {
+   "name": "Upstash MCP",
+   "slug": "UPSTASH_MCP",
+   "path": "/toolkits/upstash_mcp.md"
+  },
+  {
+   "name": "UserJot MCP",
+   "slug": "USERJOT_MCP",
+   "path": "/toolkits/userjot_mcp.md"
+  },
+  {
+   "name": "Vantage MCP",
+   "slug": "VANTAGE_MCP",
+   "path": "/toolkits/vantage_mcp.md"
+  },
+  {
+   "name": "Vapi MCP",
+   "slug": "VAPI_MCP",
+   "path": "/toolkits/vapi_mcp.md"
+  },
+  {
+   "name": "VEED MCP",
+   "slug": "VEED_MCP",
+   "path": "/toolkits/veed_mcp.md"
+  },
+  {
+   "name": "Vercel",
+   "slug": "VERCEL",
+   "path": "/toolkits/vercel.md"
+  },
+  {
+   "name": "Vercel MCP",
+   "slug": "VERCEL_MCP",
+   "path": "/toolkits/vercel_mcp.md"
+  },
+  {
+   "name": "Vibe",
+   "slug": "VIBE",
+   "path": "/toolkits/vibe.md"
+  },
+  {
+   "name": "Vibe Prospecting MCP",
+   "slug": "VIBE_PROSPECTING_MCP",
+   "path": "/toolkits/vibe_prospecting_mcp.md"
+  },
+  {
+   "name": "VideoDB MCP",
+   "slug": "VIDEODB_MCP",
+   "path": "/toolkits/videodb_mcp.md"
+  },
+  {
+   "name": "vidIQ MCP",
+   "slug": "VIDIQ_MCP",
+   "path": "/toolkits/vidiq_mcp.md"
+  },
+  {
+   "name": "ViewMax MCP",
+   "slug": "VIEWMAX_MCP",
+   "path": "/toolkits/viewmax_mcp.md"
+  },
+  {
+   "name": "Vimeo",
+   "slug": "VIMEO",
+   "path": "/toolkits/vimeo.md"
+  },
+  {
+   "name": "VirusTotal MCP",
+   "slug": "VIRUSTOTAL_MCP",
+   "path": "/toolkits/virustotal_mcp.md"
+  },
+  {
+   "name": "Webflow",
+   "slug": "WEBFLOW",
+   "path": "/toolkits/webflow.md"
+  },
+  {
+   "name": "Webflow MCP",
+   "slug": "WEBFLOW_MCP",
+   "path": "/toolkits/webflow_mcp.md"
+  },
+  {
+   "name": "Webshare MCP",
+   "slug": "WEBSHARE_MCP",
+   "path": "/toolkits/webshare_mcp.md"
+  },
+  {
+   "name": "Whimsical MCP",
+   "slug": "WHIMSICAL_MCP",
+   "path": "/toolkits/whimsical_mcp.md"
+  },
+  {
+   "name": "Whop",
+   "slug": "WHOP",
+   "path": "/toolkits/whop.md"
+  },
+  {
+   "name": "WildApricot",
+   "slug": "WILD_APRICOT",
+   "path": "/toolkits/wild_apricot.md"
+  },
+  {
+   "name": "Wispr Flow MCP",
+   "slug": "WISPR_FLOW_MCP",
+   "path": "/toolkits/wispr_flow_mcp.md"
+  },
+  {
+   "name": "Wix",
+   "slug": "WIX",
+   "path": "/toolkits/wix.md"
+  },
+  {
+   "name": "Wix MCP",
+   "slug": "WIX_MCP",
+   "path": "/toolkits/wix_mcp.md"
+  },
+  {
+   "name": "Wonder MCP",
+   "slug": "WONDER_MCP",
+   "path": "/toolkits/wonder_mcp.md"
+  },
+  {
+   "name": "Wonderchat MCP",
+   "slug": "WONDERCHAT_MCP",
+   "path": "/toolkits/wonderchat_mcp.md"
+  },
+  {
+   "name": "WoopSocial MCP",
+   "slug": "WOOPSOCIAL_MCP",
+   "path": "/toolkits/woopsocial_mcp.md"
+  },
+  {
+   "name": "WordPress.com",
+   "slug": "WORDPRESS_COM",
+   "path": "/toolkits/wordpress_com.md"
+  },
+  {
+   "name": "Workable",
+   "slug": "WORKABLE",
+   "path": "/toolkits/workable.md"
+  },
+  {
+   "name": "Workday",
+   "slug": "WORKDAY",
+   "path": "/toolkits/workday.md"
+  },
+  {
+   "name": "Workday Adaptive Planning",
+   "slug": "WORKDAY_ADAPTIVE_PLANNING",
+   "path": "/toolkits/workday_adaptive_planning.md"
+  },
+  {
+   "name": "WorkOS MCP",
+   "slug": "WORKOS_MCP",
+   "path": "/toolkits/workos_mcp.md"
+  },
+  {
+   "name": "X MCP",
+   "slug": "X_MCP",
+   "path": "/toolkits/x_mcp.md"
+  },
+  {
+   "name": "Xero",
+   "slug": "XERO",
+   "path": "/toolkits/xero.md"
+  },
+  {
+   "name": "Zelt",
+   "slug": "ZELT",
+   "path": "/toolkits/zelt.md"
+  },
+  {
+   "name": "Zernio MCP",
+   "slug": "ZERNIO_MCP",
+   "path": "/toolkits/zernio_mcp.md"
+  },
+  {
+   "name": "Zoho Analytics",
+   "slug": "ZOHO_ANALYTICS",
+   "path": "/toolkits/zoho_analytics.md"
+  },
+  {
+   "name": "Zoho Billing",
+   "slug": "ZOHO_BILLING",
+   "path": "/toolkits/zoho_billing.md"
+  },
+  {
+   "name": "Zoho Bookings",
+   "slug": "ZOHO_BOOKINGS",
+   "path": "/toolkits/zoho_bookings.md"
+  },
+  {
+   "name": "Zoho BugTracker",
+   "slug": "ZOHO_BUGTRACKER",
+   "path": "/toolkits/zoho_bugtracker.md"
+  },
+  {
+   "name": "Zoho Calendar",
+   "slug": "ZOHO_CALENDAR",
+   "path": "/toolkits/zoho_calendar.md"
+  },
+  {
+   "name": "Zoho Campaigns",
+   "slug": "ZOHO_CAMPAIGNS",
+   "path": "/toolkits/zoho_campaigns.md"
+  },
+  {
+   "name": "Zoho Cliq",
+   "slug": "ZOHO_CLIQ",
+   "path": "/toolkits/zoho_cliq.md"
+  },
+  {
+   "name": "Zoho Creator",
+   "slug": "ZOHO_CREATOR",
+   "path": "/toolkits/zoho_creator.md"
+  },
+  {
+   "name": "Zoho Expense",
+   "slug": "ZOHO_EXPENSE",
+   "path": "/toolkits/zoho_expense.md"
+  },
+  {
+   "name": "Zoho Forms",
+   "slug": "ZOHO_FORMS",
+   "path": "/toolkits/zoho_forms.md"
+  },
+  {
+   "name": "Zoho FSM",
+   "slug": "ZOHO_FSM",
+   "path": "/toolkits/zoho_fsm.md"
+  },
+  {
+   "name": "Zoho Meeting",
+   "slug": "ZOHO_MEETING",
+   "path": "/toolkits/zoho_meeting.md"
+  },
+  {
+   "name": "Zoho People",
+   "slug": "ZOHO_PEOPLE",
+   "path": "/toolkits/zoho_people.md"
+  },
+  {
+   "name": "Zoho Projects",
+   "slug": "ZOHO_PROJECTS",
+   "path": "/toolkits/zoho_projects.md"
+  },
+  {
+   "name": "Zoho Recruit",
+   "slug": "ZOHO_RECRUIT",
+   "path": "/toolkits/zoho_recruit.md"
+  },
+  {
+   "name": "Zoho SalesIQ",
+   "slug": "ZOHO_SALESIQ",
+   "path": "/toolkits/zoho_salesiq.md"
+  },
+  {
+   "name": "Zoho Sheet",
+   "slug": "ZOHO_SHEET",
+   "path": "/toolkits/zoho_sheet.md"
+  },
+  {
+   "name": "Zoom Team Chat",
+   "slug": "ZOOM_CHAT",
+   "path": "/toolkits/zoom_chat.md"
+  },
+  {
+   "name": "Zoominfo",
+   "slug": "ZOOMINFO",
+   "path": "/toolkits/zoominfo.md"
+  }
+ ]
+}

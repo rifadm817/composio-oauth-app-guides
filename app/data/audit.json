@@ -1,0 +1,71 @@
+{
+  "rows": [
+    {
+      "guide": "github",
+      "claim": "A GitHub OAuth app needs no review and takes minutes.",
+      "found": "No review step: the form ends with Register application. 'Minutes' is our estimate, not a GitHub statement. Organization owners can restrict third-party apps, so 'no review' means no review by GitHub.",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "change": "No review: Official. 'Minutes': Unverified, shown without a figure.",
+      "before": "GitHub OAuth apps need no review and take minutes.",
+      "after": "GitHub OAuth apps need no review by GitHub. Setup time: Unverified, no figure shown."
+    },
+    {
+      "guide": "slack",
+      "claim": "Non-Marketplace Slack apps are limited to 1 request a minute from 29 May 2025.",
+      "found": "Confirmed. It applies to commercially distributed apps created after 29 May 2025 and to new installs, not to existing installs. Our first wording was too broad.",
+      "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+      "change": "Scoped the claim to commercially distributed non-Marketplace apps and new installs.",
+      "before": "Non-Marketplace Slack apps are limited to 1 request a minute from 29 May 2025.",
+      "after": "Commercially distributed non-Marketplace apps created after 29 May 2025, and new installs, are limited to 1 request a minute. Existing installs are not."
+    },
+    {
+      "guide": "gmail",
+      "claim": "Google takes about 6 weeks for the restricted-scope security assessment, and developers report 7 to 8 weeks or more.",
+      "found": "Google's support page gives 6 weeks as an estimate, not a promise. The developer page says only 'several weeks'. Yearly re-verification is confirmed. The 7 to 8 week figure comes from two forum threads, so it is Reported.",
+      "source": "https://support.google.com/cloud/answer/13463817",
+      "change": "6 weeks: Official, worded as Google's estimate. 7 to 8+ weeks: Reported. Yearly check: Official.",
+      "before": "Google takes about 6 weeks. Developers report 7 to 8 weeks or more.",
+      "after": "Google estimates 6 weeks for the restricted-scope security assessment, not guaranteed (Official). 7 to 8+ weeks is Reported, from forum threads. The check repeats every 12 months (Official)."
+    },
+    {
+      "guide": "linkedin",
+      "claim": "LinkedIn Community Management is partner-only.",
+      "found": "The official page describes an application, a screencast, a Development Tier and a Standard Tier. It never says partner-only. r_member_social is a closed permission, with no requests accepted.",
+      "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+      "change": "Reworded from 'partner-only' to 'approval-gated, some permissions closed'.",
+      "before": "LinkedIn Community Management is partner-only.",
+      "after": "LinkedIn Community Management is approval-gated: an application, a screencast and two tiers. Some permissions are closed."
+    },
+    {
+      "guide": "salesforce",
+      "claim": "New Salesforce Connected Apps are blocked since Spring '26.",
+      "found": "Blocked by default, not blocked outright. Creation is restricted in the UI and the Metadata API. Re-enabling needs a request to Salesforce Support. New inbound integrations should use External Client Apps.",
+      "source": "https://www.salesforce.com/blog/spring-26-release-architect-highlights/",
+      "change": "Reworded to 'blocked by default, re-enable through Support, use External Client Apps'.",
+      "before": "New Salesforce Connected Apps are blocked since Spring '26.",
+      "after": "New Connected Apps are blocked by default since Spring '26. Re-enable through Salesforce Support, or use External Client Apps."
+    }
+  ],
+  "unverified": [
+    {
+      "guide": "tiktok",
+      "claim": "TikTok app review duration",
+      "reason": "TikTok publishes the review and the audit but no figure for how long either takes. The guide shows no number."
+    },
+    {
+      "guide": "github",
+      "claim": "GitHub OAuth app setup time",
+      "reason": "The 'minutes' figure is our estimate. No source states it."
+    },
+    {
+      "guide": "gmail",
+      "claim": "Developer reports of 7 to 8+ weeks for Google restricted-scope review",
+      "reason": "Two forum threads, not re-read on the check date. Labelled Reported, not Official."
+    },
+    {
+      "guide": "all",
+      "claim": "Provider terms on automated access to developer consoles",
+      "reason": "Not read. The agent never signs in and views one page, so they do not apply as far as we can tell."
+    }
+  ]
+}

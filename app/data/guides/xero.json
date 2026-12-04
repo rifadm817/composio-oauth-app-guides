@@ -1,0 +1,392 @@
+{
+  "app": "Xero",
+  "slug": "xero",
+  "website": "https://developer.xero.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": false,
+    "toolkit": "XERO",
+    "auth_types": [
+      "OAuth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "The developer can control the app name shown on the Xero consent screen.",
+      "The developer can request only the Xero scopes their integration needs.",
+      "The developer gets a separate app quota instead of sharing a managed app's limits."
+    ]
+  },
+  "difficulty": {
+    "level": "medium",
+    "reason": "Setup is self-serve, but the app needs a Xero developer account, exact redirect configuration, and permission review during consent.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s1"
+      ],
+      "quote": "Sign in to the Xero Developer Portal, open your apps, and click New app."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [],
+  "limits_while_waiting": [],
+  "requirements": [
+    {
+      "item": "Xero developer account",
+      "why": "You need an account to create and manage the app in the developer portal.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Sign in to the Xero Developer Portal, open your apps, and click New app."
+      }
+    },
+    {
+      "item": "Exact redirect URI",
+      "why": "Xero requires the redirect URI to match the Composio callback exactly.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "It must exactly match the oauth_redirect_uri field in your Composio auth config."
+      }
+    },
+    {
+      "item": "Client ID and client secret",
+      "why": "Composio needs these credentials to complete the OAuth connection.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Open the app's configuration and copy the Client ID. Click Generate a secret and copy the Client Secret."
+      }
+    },
+    {
+      "item": "Accounting scopes",
+      "why": "The app must request the permissions used by the Xero integration.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Keep offline_access so Composio can refresh tokens without another sign-in, and remove any accounting areas your tools don't use."
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "The redirect URI does not exactly match Composio's callback.",
+      "fix": "Set Xero's redirect URI to https://backend.composio.dev/api/v1/auth-apps/add and match the Composio auth config.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "It must exactly match the oauth_redirect_uri field in your Composio auth config."
+      }
+    },
+    {
+      "blocker": "The app requests broad scopes that Xero is retiring.",
+      "fix": "Use granular scopes for apps created on or after 2 March 2026.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Apps created on or after 2 March 2026 will use the new granular scopes"
+      }
+    },
+    {
+      "blocker": "A refresh token is unused for too long and the user must reconnect.",
+      "fix": "Refresh the access token within 60 days so Xero does not require a new authorization.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Unused refresh tokens expire after 60 days. If you don’t refresh your access token within 60 days the user will need to reauthorise your app."
+      }
+    },
+    {
+      "blocker": "The token refresh response is lost.",
+      "fix": "Retry the refresh with the existing token within the 30-minute grace period.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "If you don’t receive a response from a token refresh you can retry using your existing refresh token for up to 30 minutes."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to the Xero Developer Portal.",
+      "who": "you",
+      "url": "https://developer.xero.com/app/manage",
+      "why_human": "Xero requires the app owner to sign in before creating or configuring an app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Sign in to the Xero Developer Portal, open your apps, and click New app."
+      }
+    },
+    {
+      "n": 2,
+      "text": "Create a new Xero app and enter its name and company or application URL.",
+      "who": "you",
+      "url": "https://developer.xero.com/app/manage",
+      "why_human": "Only the signed-in developer can create the app in the portal.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Enter an App name and Company or application URL, and select the Auth code flow for a web app."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Select the Auth code flow for a web app.",
+      "who": "you",
+      "url": "https://developer.xero.com/app/manage",
+      "why_human": "The app type must be chosen by the person creating the Xero app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Enter an App name and Company or application URL, and select the Auth code flow for a web app."
+      }
+    },
+    {
+      "n": 4,
+      "text": "Set the redirect URI to https://backend.composio.dev/api/v1/auth-apps/add.",
+      "who": "you",
+      "url": "https://developer.xero.com/app/manage",
+      "why_human": "The redirect URI is part of the Xero app configuration in the signed-in portal.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Set the Redirect URI to https://backend.composio.dev/api/v1/auth-apps/add."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Create the app and open its configuration.",
+      "who": "you",
+      "url": "https://developer.xero.com/app/manage",
+      "why_human": "The app must exist before its client credentials can be generated.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Fill in the remaining required fields and click Create app."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Copy the Client ID and generate and copy the Client Secret.",
+      "who": "you",
+      "url": "https://developer.xero.com/app/manage",
+      "why_human": "Xero shows these credentials only to the signed-in app owner or collaborator.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Open the app's configuration and copy the Client ID. Click Generate a secret and copy the Client Secret."
+      }
+    },
+    {
+      "n": 7,
+      "text": "Open Composio Auth Configs, create a Xero config, and choose Your Own Credentials.",
+      "who": "you",
+      "url": "https://composio.dev",
+      "why_human": "Creating the auth config requires signing in to the Composio dashboard.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "In the Composio dashboard, go to Auth Configs, click Create, and select Xero."
+      }
+    },
+    {
+      "n": 8,
+      "text": "Paste the Xero Client ID and Client Secret into the Composio auth config.",
+      "who": "you",
+      "url": "https://composio.dev",
+      "why_human": "The credentials must be entered into the signed-in Composio dashboard.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Choose Your Own Credentials and paste the Client id and Client secret."
+      }
+    },
+    {
+      "n": 9,
+      "text": "Keep the default scopes or adjust them, then create the auth config.",
+      "who": "you",
+      "url": "https://composio.dev",
+      "why_human": "Scope selection is part of the auth config created in the dashboard.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Keep the default scopes or adjust them (see below), then click Create Auth Config."
+      }
+    },
+    {
+      "n": 10,
+      "text": "Click Connect Account, sign in to Xero, and approve the requested permissions.",
+      "who": "you",
+      "url": "https://composio.dev",
+      "why_human": "The Xero user must sign in and consent to the app's access.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Click Connect Account, sign in to Xero, check the app name, organisation, and permissions, and click Allow access."
+      }
+    },
+    {
+      "n": 11,
+      "text": "Open Accounts and confirm the connected Xero account is Active.",
+      "who": "you",
+      "url": "https://composio.dev",
+      "why_human": "Only the signed-in dashboard user can verify the account connection status.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Open Accounts and confirm the connected account shows as Active."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Xero toolkit and custom OAuth setup",
+      "url": "https://docs.composio.dev/toolkits/xero.md",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "OAuth 2.0 FAQs",
+      "url": "https://developer.xero.com/faq/oauth2",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "Granular Scopes FAQs",
+      "url": "https://developer.xero.com/faq/granular-scopes",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s4",
+      "title": "Custom Integration FAQs",
+      "url": "https://developer.xero.com/faq/custom-integration",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s5",
+      "title": "Xero Developer Portal login",
+      "url": "https://developer.xero.com/myapps",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "blocked"
+    }
+  ],
+  "unverified": [
+    "No official page states how long Xero app setup takes.",
+    "No official page states whether a separate Xero app review is required or how long approval takes.",
+    "No official page confirms what an unapproved app can do while waiting.",
+    "The exact default scope list is not fully enumerated in the pages read.",
+    "The Composio dashboard step URLs are represented by the Composio homepage because no exact dashboard page address was read."
+  ],
+  "values": [
+    {
+      "name": "Redirect URL",
+      "value": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "where": "Xero app, Redirect URI",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Set the Redirect URI to https://backend.composio.dev/api/v1/auth-apps/add."
+      }
+    },
+    {
+      "name": "Auth method",
+      "value": "Auth code",
+      "where": "Xero app creation, flow type",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "select the Auth code flow for a web app."
+      }
+    },
+    {
+      "name": "Scopes",
+      "value": "openid profile email offline_access accounting.invoices accounting.contacts accounting.payments accounting.reports.read",
+      "where": "Composio auth config, scopes",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "The default auth config requests openid, profile, email, offline_access, plus read and write access to accounting, files, and projects"
+      }
+    },
+    {
+      "name": "Give back to Composio",
+      "value": "Client ID, Client secret",
+      "where": "Composio auth config, own credentials",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Choose Your Own Credentials and paste the Client id and Client secret."
+      }
+    }
+  ],
+  "chat_blocks": [
+    "summary",
+    "actions"
+  ]
+}

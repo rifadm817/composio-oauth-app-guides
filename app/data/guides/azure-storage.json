@@ -1,0 +1,251 @@
+{
+  "app": "Azure Storage",
+  "slug": "azure-storage",
+  "website": "https://azure.microsoft.com/en-us/products/storage/",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": false,
+    "toolkit": "azure_storage",
+    "auth_types": [
+      "oauth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Show your own organization's name on the Microsoft consent screen.",
+      "Use your own Azure Storage request quota instead of sharing Composio's quota.",
+      "Request only the Azure Storage permissions your app needs."
+    ]
+  },
+  "difficulty": {
+    "level": "easy",
+    "reason": "Developer can create the Microsoft Entra app registration in the console with no provider review.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s1"
+      ],
+      "quote": "Select Register to complete the app registration."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [],
+  "limits_while_waiting": [
+    {
+      "limit": "You can use the app registration before optional publisher verification.",
+      "applies_to": "App registration and Azure Storage permission grants",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Developers who have already met these requirements can be verified in minutes."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "A Microsoft Entra account with at least the Application Developer role.",
+      "why": "Microsoft requires this role to register an application.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "The Azure account must be at least an Application Developer."
+      }
+    },
+    {
+      "item": "A web redirect URI pointing to Composio's callback endpoint.",
+      "why": "Microsoft only sends authorization responses to redirect URIs registered on the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "For security reasons, the authentication server won't redirect users or send tokens to a URI that isn't added to the app registration."
+      }
+    },
+    {
+      "item": "A verified Microsoft AI Cloud Partner Program account for publisher verification.",
+      "why": "This account is needed only if you want the verified publisher badge.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "The developer must have a Partner One ID for a valid Microsoft AI Cloud Partner Program account that has completed the verification process."
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "The redirect URI in the authorization request does not exactly match a registered redirect URI.",
+      "fix": "Add the exact Composio callback URI under the app registration's Web platform.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Redirect URIs are case-sensitive and must match the case of the URL path of your running application."
+      }
+    },
+    {
+      "blocker": "The developer cannot register the app without an eligible Microsoft Entra role.",
+      "fix": "Ask a tenant administrator to grant the Application Developer role.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "The Azure account must be at least an Application Developer."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to the Microsoft Entra admin center with an account that can register applications.",
+      "who": "you",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "why_human": "This opens the Microsoft Azure console and requires a Microsoft sign-in.",
+      "evidence": {
+        "label": "tested",
+        "source_ids": [
+          "s4"
+        ],
+        "quote": "Sign in to continue to Microsoft Azure"
+      }
+    },
+    {
+      "n": 2,
+      "text": "Open Entra ID, then App registrations, and select New registration.",
+      "who": "you",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "why_human": "The app registration controls are available only after sign-in.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Browse to Entra ID > App registrations and select New registration."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Enter the app name and choose the supported account types for the users who will connect.",
+      "who": "you",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "why_human": "These values are set in the registration form inside the signed-in console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Enter a meaningful Name for your app; for example, identity-client-app."
+      }
+    },
+    {
+      "n": 4,
+      "text": "Select Register, then record the Application (client) ID from the Overview page.",
+      "who": "you",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "why_human": "The client ID is created in the Microsoft console and must be copied out.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "The application's Overview page is displayed. Record the Application (client) ID, which uniquely identifies your application and is used in your application's code as part of validating the security tokens it receives from the Microsoft identity platform."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Add Composio's callback URI under the app's Web redirect URI settings.",
+      "who": "you",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "why_human": "The redirect URI must be saved in the app registration inside the console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Redirect URIs must begin with the scheme https, with exceptions for some localhost redirect URIs."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Create a client secret and copy it into Composio with the client ID and tenant ID.",
+      "who": "you",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "why_human": "The secret is issued by Microsoft and must be stored securely without sharing it in chat.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "n": 7,
+      "text": "Add the Azure Storage delegated permission your connection needs and grant consent if required.",
+      "who": "you",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "why_human": "Selecting an API permission and granting consent requires the signed-in Azure console.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "How to Register an App in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Redirect URI (reply URL) best practices and limitations",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/reply-url",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "Publisher verification overview",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s4",
+      "title": "Sign in to Microsoft Azure",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    }
+  ],
+  "unverified": [
+    "No official setup-time figure for creating an Azure Storage OAuth app was found.",
+    "No formal provider review or approval wait applies to a normal Microsoft Entra app registration, but this was not stated as a dedicated timeline on a page read for this guide.",
+    "The exact Azure Storage delegated scope name and whether tenant admin consent is required for Composio's connection were not confirmed.",
+    "The Composio callback URI and compatible TypeScript and Python code for an own-app Azure Storage connection were not found in the library.",
+    "Creating and copying a client secret was not described on the Microsoft pages read for this guide."
+  ],
+  "chat_blocks": [
+    "summary",
+    "actions"
+  ]
+}

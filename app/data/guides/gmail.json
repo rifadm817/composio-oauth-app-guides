@@ -1,0 +1,344 @@
+{
+  "app": "Gmail",
+  "slug": "gmail",
+  "website": "https://developers.google.com/workspace/gmail",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": true,
+    "toolkit": "GMAIL",
+    "auth_types": [
+      "OAUTH2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Your own name and logo on the Google consent screen instead of Composio's.",
+      "Your own Google API quota, so other Composio users do not share your limits.",
+      "A scope set you control, once the restricted-scope review has passed."
+    ]
+  },
+  "difficulty": {
+    "level": "hard",
+    "reason": "Reading Gmail is a restricted scope, so Google requires a verification review and a yearly security assessment (CASA, Google's security check for apps with restricted scopes).",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s1"
+      ],
+      "quote": "apps must be reverified for compliance and complete a security assessment at least every 12 months"
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "min": 6,
+      "max": 6,
+      "unit": "weeks",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "6 weeks * Please note that these estimates are not guaranteed and will vary based on developer responsiveness"
+      }
+    }
+  },
+  "gates": [
+    {
+      "name": "OAuth consent screen and brand verification",
+      "required_for": "Any app with a public consent screen."
+    },
+    {
+      "name": "Restricted-scope verification",
+      "required_for": "Apps that read or modify Gmail messages."
+    },
+    {
+      "name": "CASA security assessment",
+      "required_for": "Apps that store restricted-scope data on their servers.",
+      "recurs": "every 12 months"
+    }
+  ],
+  "limits_while_waiting": [
+    {
+      "limit": "An unverified app shows a warning screen and is capped at 100 test users.",
+      "applies_to": "Apps in testing or unverified status.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Google Cloud project with the Gmail API enabled",
+      "why": "The OAuth app lives in a Cloud project.",
+      "evidence": {
+        "label": "tested",
+        "source_ids": [
+          "s4"
+        ]
+      }
+    },
+    {
+      "item": "Verified domain and a public privacy policy URL",
+      "why": "Google checks both before it reviews restricted scopes.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ]
+      }
+    },
+    {
+      "item": "Demo video showing each scope in use",
+      "why": "Reviewers watch how the app uses Gmail data.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ]
+      }
+    },
+    {
+      "item": "Third-party CASA assessment",
+      "why": "Required each year once you hold restricted scopes.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "complete a security assessment at least every 12 months"
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "Review time is only an estimate and depends on how fast you answer Google.",
+      "fix": "Submit the video, policy and scope justification complete the first time, and answer reviewer mail the same day.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "these estimates are not guaranteed and will vary based on developer responsiveness"
+      }
+    },
+    {
+      "blocker": "Developers report reviews that sit in 'under review' for 7 to 8 weeks or more with no mail from Google.",
+      "fix": "Plan for the long end. Use the Composio managed app to ship while you wait.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s5"
+        ],
+        "quote": "under review for more than 7 weeks"
+      }
+    },
+    {
+      "blocker": "The Cloud console needs a person to sign in.",
+      "fix": "Sign in yourself with the Google account that will own the project.",
+      "evidence": {
+        "label": "tested",
+        "source_ids": [
+          "s4"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Check whether Composio already manages Gmail OAuth. It does, so you can build and test without your own app.",
+      "who": "agent",
+      "url": "https://docs.composio.dev/toolkits/gmail.md",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s6"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "text": "Open the Google Cloud console credentials page and sign in.",
+      "who": "you",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "why_human": "The console redirects to a Google sign-in page. The agent never signs in.",
+      "evidence": {
+        "label": "tested",
+        "source_ids": [
+          "s4"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "text": "Create a project, enable the Gmail API, and configure the OAuth consent screen with your app name, domain and privacy policy URL.",
+      "who": "you",
+      "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+      "why_human": "It needs your Google account and your domain.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "text": "Write the scope justification and the demo video script. The agent drafts both from your use case.",
+      "who": "agent",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "text": "Record the video, submit for verification, and book the CASA assessment with an approved lab.",
+      "who": "you",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "why_human": "Only you can show your real app and sign the assessment.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Restricted scope verification, Google for Developers",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "OAuth app verification FAQ, Google Cloud Help",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "Configure the OAuth consent screen, Google for Developers",
+      "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "snippet"
+    },
+    {
+      "id": "s4",
+      "title": "Google Cloud console, credentials page (opened once, redirected to sign-in)",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s5",
+      "title": "Google Developer forum: OAuth verification under review for 7 weeks",
+      "url": "https://discuss.google.dev/t/oauth-verification-under-review-for-7-weeks-with-no-trust-safety-email-sensitive-scopes-analytics-readonly-adwords/402693",
+      "read_at": "2026-12-04",
+      "kind": "reported",
+      "fetched": "read"
+    },
+    {
+      "id": "s6",
+      "title": "Composio toolkit page: Gmail",
+      "url": "https://docs.composio.dev/toolkits/gmail.md",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    }
+  ],
+  "unverified": [
+    "How long the basic setup takes. No source gives a figure, so none is shown.",
+    "The cap of 100 test users for unverified apps. Not read on a Google page in this run.",
+    "The duration of the CASA security assessment alone is unverified. Google’s six-week estimate covers restricted-scope verification.",
+    "The 7 to 8 week reports come from sensitive-scope reviews. No Gmail restricted-scope timing report was found."
+  ],
+  "values": [
+    {
+      "name": "Redirect URL",
+      "value": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "where": "Google Cloud console, Authorized redirect URIs",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s6"
+        ],
+        "quote": "add this URI under Authorized redirect URIs: https://backend.composio.dev/api/v1/auth-apps/add"
+      }
+    },
+    {
+      "name": "Auth method",
+      "value": "OAuth 2.0",
+      "where": "Composio dashboard, auth config",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s6"
+        ],
+        "quote": "Choose OAuth 2.0 and Your Own Credentials."
+      }
+    },
+    {
+      "name": "Full mailbox scope",
+      "value": "https://mail.google.com/",
+      "where": "Google Cloud console, Data Access",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s6"
+        ],
+        "quote": "The default Gmail auth config requests https://mail.google.com/ (full mailbox access), userinfo.email, userinfo.profile, and People API read scopes"
+      }
+    },
+    {
+      "name": "Read-only scope",
+      "value": "https://www.googleapis.com/auth/gmail.readonly",
+      "where": "Google Cloud console, Data Access",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s6"
+        ],
+        "quote": "gmail.readonly reads messages and settings but can't send or modify mail."
+      }
+    },
+    {
+      "name": "Client type",
+      "value": "Web application",
+      "where": "Google Cloud console, Create client",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s6"
+        ],
+        "quote": "Set Application type to Web application, name the client, and add this URI under Authorized redirect URIs"
+      }
+    },
+    {
+      "name": "Give back to Composio",
+      "value": "Client ID, Client secret",
+      "where": "Composio dashboard, OAuth credentials",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s6"
+        ],
+        "quote": "Paste the Client ID and Client secret, and leave Redirect URI set to https://backend.composio.dev/api/v1/auth-apps/add."
+      }
+    }
+  ]
+}

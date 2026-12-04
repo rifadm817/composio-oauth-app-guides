@@ -1,0 +1,404 @@
+
+How to connect Google Apps to Composio with your own OAuth app | Composio
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+NEW
+Firewall
+ · Your agents. Your rules.
+Composio Firewall
+ · Control what your agents can do.
+EXPLORE
+PRODUCTS
+SOLUTIONS
+RESOURCES
+Use
+COMPOSIO
+FOR YOU
+CLI
+One command to add tools and auth to your coding agent
+Build
+DEVELOPER PLATFORM
+SDKs, tools, and auth for agents and backend apps
+MCP GATEWAY
+One managed MCP endpoint for all your tools and agents
+ENTERPRISE
+SSO, governance, and audit controls for deploying agents org-wide
+Features
+TRIGGERS
+Start background agents from events across your connected apps
+FIREWALL
+NEW
+Blocks instructions hidden in tool results before your agent reads them
+INSTANT
+NEW
+Audio, video, search, browser and data tools, with no keys to manage
+OPTIMIZATION
+Lower cost per completed task with optimised tools and skills
+BYOC
+NEW
+Composio deployed in your own cloud, with releases you approve
+FOR AGENTS
+CODEX
+OPENCLAW
+CURSOR
+HERMES
+BUILT FOR
+OFFICE WORK
+SALES
+Enrich a lead, draft the follow-up, book the meeting, brief yourself for the call — across Salesforce, HubSpot, Gmail, LinkedIn, and 2,000+ more apps. One prompt, deal momentum.
+MARKETING
+Launch campaigns, publish social, monitor SEO, pull funnel metrics, and nurture leads — across HubSpot, Mailchimp, Google Analytics, LinkedIn, and 2,000+ more apps. One prompt, growth compounding.
+PRODUCT & DESIGN
+Synthesize research, iterate designs, write specs, plan sprints, and track metrics — across Figma, Linear, Notion, PostHog, and 2,000+ more apps. One prompt, less context-switching, more shipping.
+BUILT FOR
+CUSTOMER SUPPORT
+Triage the queue, draft the reply, escalate to engineering, and keep the CSM synced — across Zendesk, Intercom, Salesforce, Slack, and 2,000+ more apps. One prompt, every ticket moving.
+ENGINEERING
+Triage, review, deploy, respond, and retro — across GitHub, Linear, Sentry, Datadog, PagerDuty, and 2,000+ more apps. One prompt, less busywork, more shipping.
+HR & RECRUITING
+Screen candidates, schedule interviews, send offers, and run onboarding — across Ashby, Lever, BambooHR, Deel, and 2,000+ more apps. One prompt, less admin, more hires.
+FINANCE & OPS
+Categorize expenses, reconcile payouts, approve POs, and run the close — across Stripe, NetSuite, Brex, Xero, and 2,000+ more apps. One prompt, numbers that tie out.
+BUILT FOR
+E-COMMERCE
+Manage inventory, triage support, run nurture flows, and tune your ads — across Shopify, Klaviyo, Gorgias, Google Ads, and 2,000+ more apps. One prompt, every order moving.
+CONTENT & MEDIA
+Research, generate, schedule, publish, and measure — across YouTube, LinkedIn, Typefully, ElevenLabs, Canva, and 2,000+ more apps. One prompt, the content calendar runs itself.
+IT & SECURITY
+Triage alerts, provision access, investigate incidents, and prep audits — across PagerDuty, Datadog, Auth0, Cloudflare, and 2,000+ more apps. One prompt, systems stay up, evidence stays ready.
+ALL USE CASES
+TOOLKITS
+BLOG
+BUILT WITH COMPOSIO
+DOCS
+AGENTS @ WORK
+BENCH
+DOCS
+PRICING
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+LOG IN
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+GET STARTED – FREE
+Search composio.dev
+PRODUCTS
+Use
+COMPOSIO
+FOR YOU
+CLI
+One command to add tools and auth to your coding agent
+Build
+DEVELOPER PLATFORM
+SDKs, tools, and auth for agents and backend apps
+MCP GATEWAY
+One managed MCP endpoint for all your tools and agents
+ENTERPRISE
+SSO, governance, and audit controls for deploying agents org-wide
+Features
+TRIGGERS
+Start background agents from events across your connected apps
+FIREWALL
+NEW
+Blocks instructions hidden in tool results before your agent reads them
+INSTANT
+NEW
+Audio, video, search, browser and data tools, with no keys to manage
+OPTIMIZATION
+Lower cost per completed task with optimised tools and skills
+BYOC
+NEW
+Composio deployed in your own cloud, with releases you approve
+SOLUTIONS
+FOR AGENTS
+CODEX
+OPENCLAW
+CURSOR
+HERMES
+BUILT FOR
+OFFICE WORK
+SALES
+MARKETING
+PRODUCT & DESIGN
+CUSTOMER SUPPORT
+ENGINEERING
+HR & RECRUITING
+FINANCE & OPS
+E-COMMERCE
+CONTENT & MEDIA
+IT & SECURITY
+ALL USE CASES
+RESOURCES
+TOOLKITS
+BLOG
+BUILT WITH COMPOSIO
+DOCS
+AGENTS @ WORK
+BENCH
+DOCS
+PRICING
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+SIGN UP
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+LOG IN
+X (Twitter)
+LinkedIn
+GitHub
+Discord
+YouTube
+How to connect Google Apps to Composio with your own OAuth app
+5
+ min read
+In this guide, I’ll share the process for customising the auth config for Google using the new Auth Platform dashboard in GCP. So let’s begin.
+Setting up Google OAuth
+In this section, we’ll go through the process of setting up a Google Developers account/Project and creating an OAuth 2.0 Client ID using the new dashboard.
+Note:
+ If you already have a Google Cloud project set up, you can skip the first step.
+Step 1: Create a Google Cloud Project (Optional)
+If you don’t already have one, create a Google Cloud Project by logging to 
+google cloud console
+.
+This gives you a workspace where you can configure OAuth clients and APIs
+Step 2: Open the OAuth Consent Screen
+In the Google Cloud Console, navigate to APIs & Services → API Library → Search for Gmail API and enable it → OAuth consent screen.
+This opens the new Auth Platform dashboard.
+If this is your first time in the project, the screen will look like this:
+Now, press the OAuth consent screen, and then you will see the page below.
+Step 3: Configure the Consent Screen
+Click Get Started and follow the onboarding wizard:
+App Information
+App Name
+User support email (dropdown)
+Audience
+Select Internal (only your org’s accounts) or External (any Google user)
+Contact Information
+Add developer contact details
+Acknowledgement
+Review and click Create
+Once done, you’ll see the 
+Consent Screen Overview
+ page.
+Step 4: Create OAuth Client Credentials
+On the consent screen overview, click Create OAuth client.
+You’ll be redirected to the Clients page.
+Configure the client:
+Application type: e.g., Web application
+Client name: choose any name for your app
+Authorized JavaScript origins: leave empty. Composio’s flow is server-side, and adding composio.dev here also blocks Google domain verification.
+Leave 
+this
+ field empty
+Authorized redirect URIs:
+https
+:
+//backend.composio.dev/api/v1/auth-apps/add
+Planning to verify your app with Google?
+ Google requires you to verify every domain on your OAuth client in Search Console, and this Composio callback puts composio.dev on the client, which you can’t verify. Register a callback URL on your own domain that forwards to Composio instead. See 
+Use a callback URL on your own domain
+.
+Pick a URL on a domain you own, for example https://auth.yourapp.com/oauth/callback.
+Make that URL send a 302 redirect to https://backend.composio.dev/api/v3/toolkits/auth/callback and keep everything after the ? exactly as it is. The example below does this in Next.js.
+Add your URL here under Authorized redirect URIs. Keep the Composio URL too until your test connection works, then remove it.
+In Composio, enter the same URL in the auth config’s Redirect URI field, then connect one test account and confirm it shows Active.
+// app/oauth/callback/route.ts (Next.js)
+const
+ COMPOSIO_CALLBACK
+ =
+ 'https://backend.composio.dev/api/v3/toolkits/auth/callback'
+;
+export
+ function
+ GET
+(
+request
+:
+ Request
+) {
+  const
+ { 
+search
+ } 
+=
+ new
+ URL
+(request.url);
+  return
+ new
+ Response
+(
+null
+, {
+    status: 
+302
+,
+    headers: {
+      Location: 
+COMPOSIO_CALLBACK
+ +
+ search,
+      'Cache-Control'
+: 
+'no-store'
+,
+      'Referrer-Policy'
+: 
+'no-referrer'
+,
+    },
+  });
+}
+Express and Cloudflare Worker versions, a test command, and the full Google order are in 
+Use a callback URL on your own domain
+.
+Click Create
+After creation, Google will generate your OAuth Client ID.
+You can copy them immediately, or later find them again on the Clients page by clicking the client entry.
+Now, after clicking 
+OK
+, you will see the page below. From there, you can click on your 
+client name
+ to proceed.
+After clicking on your respective 
+client name
+, you can now create a 
+Client Secret
+ associated with your 
+Client ID
+.
+Step 5: Set App Status (Publish or Test)
+Testing Mode:
+Keep your app in testing while building.
+Add specific test users (emails) to validate authentication.
+Production Mode:
+Once you set the app status as In production, it becomes available to all Google users.
+Depending on your configuration, you may need to submit the app for Google verification.
+For now, add yourself (or your test users) under the 
+Test Users
+ section to validate your setup.
+Testing apps lose access after seven days.
+ For External apps in Testing, Google expires refresh tokens after seven days unless the app only requests basic profile and email scopes, so connected accounts stop working until users reconnect. Set the app to In production before real use. See 
+Manage app audience
+.
+Restricted scopes need a security assessment.
+ Gmail and Drive scopes such as https://mail.google.com/ and https://www.googleapis.com/auth/drive are restricted. Public production use requires restricted-scope verification and, when restricted data is stored or transmitted on servers, an annual security assessment. Request only the scopes your workflow needs. See 
+Restricted scope verification
+.
+Creating the Auth Config in Composio
+With your OAuth credentials ready, navigate to the Composio Dashboard to configure Google authentication.
+Click Create Auth Config
+Choose Gmail from the toolkit list.
+Make sure OAuth2 is selected
+Check “Use your own developer credentials”
+Step 6: Fill in the Auth Config
+Go to Manage Auth Config and paste your credentials:
+Client ID → from GCP OAuth Client
+Client Secret → from GCP OAuth Client
+Redirect URI → must match the one you configured in GCP
+https
+:
+//backend.composio.dev/api/v1/auth-apps/add
+You can also customize the scopes if needed (request only the scopes you use; broader scopes can require stricter Google verification).
+Finally, click Create Auth Config. You’ll now have a Config ID (
+ac_...
+) that can be used in your app code to trigger authentication via Google
+Extending to Other Google Services
+The process above was for setting up Google OAuth with Composio Auth Platform. You can follow the same steps to integrate other Google services (Sheets, Calendar, Drive, etc.) into your Composio setup.
+Simply go to APIs & Services → Library in your GCP project.
+Enable the APIs you want (e.g., Google Sheets API, Google Calendar API).
+Reuse the same OAuth Client you created earlier or create a new one if needed.
+You can search in the 
+Library
+ for the respective service you want to use, such as 
+Google Docs, Google Sheets, Google Calendar, or Google Drive
+, enable the required API service, and then use the same credentials for configuration.
+Contents
+Setting up Google OAuth
+Step 1: Create a Google Cloud Project (Optional)
+Step 2: Open the OAuth Consent Screen
+Step 3: Configure the Consent Screen
+Step 4: Create OAuth Client Credentials
+Step 5: Set App Status (Publish or Test)
+Creating the Auth Config in Composio
+Step 6: Fill in the Auth Config
+Extending to Other Google Services
+Share
+Copy link
+Post
+Share
+Copy link
+Post
+Your agents decide.
+We make it happen.
+BOOK A DEMO
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+TRY COMPOSIO TODAY
+PRODUCTS
+COMPOSIO
+FOR YOU
+DEVELOPER PLATFORM
+MCP GATEWAY
+GOVERNANCE
+ENTERPRISE
+CLI
+FEATURES
+BYOC
+NEW
+TRIGGERS
+FIREWALL
+NEW
+INSTANT
+NEW
+OPTIMIZATION
+SOLUTIONS
+·
+All
+MARKETING
+OFFICE WORK
+E-COMMERCE
+SALES
+CONTENT & MEDIA
+PRODUCT & DESIGN
+FINANCE & OPS
+ENGINEERING
+IT & SECURITY
+HR & RECRUITING
+CUSTOMER SUPPORT
++ 6 MORE
+RESOURCES
+DOCS
+TOOLKITS
+AGENTS @ WORK
+BENCH
+ARTICLES
+AUTH GUIDES
+STARTUPS
+PARTNERSHIPS
+GLOSSARY
+CUSTOMERS
+·
+All
+GLEAN
+BROWSER USE
+PELAGO HEALTH
+BUILT WITH COMPOSIO
+COMPANY
+PRICING
+CAREERS
+BLOG
+TRUST
+CONTACT US
+SUPPORT
+Use Composio with
+TERMS
+PRIVACY POLICY
+© Composio 
+2026

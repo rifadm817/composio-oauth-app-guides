@@ -1,0 +1,356 @@
+{
+  "app": "Pipedrive",
+  "slug": "pipedrive",
+  "website": "https://www.pipedrive.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": false,
+    "toolkit": "PIPEDRIVE",
+    "auth_types": [
+      "OAUTH2",
+      "API_KEY"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Put your own app name on the Pipedrive consent screen.",
+      "Control which Pipedrive data scopes the app requests.",
+      "Use your own Pipedrive app quota and access limits."
+    ]
+  },
+  "difficulty": {
+    "level": "medium",
+    "reason": "A private app skips review, but a public app must pass Pipedrive approval before other users can connect.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s1"
+      ],
+      "quote": "A **Public** app is open to any Pipedrive user, needs a name that's unique across Pipedrive, and must be approved by Pipedrive before others can use it."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [
+    {
+      "name": "Pipedrive public app review",
+      "required_for": "Making the OAuth app available to users beyond the selected private app users."
+    }
+  ],
+  "limits_while_waiting": [
+    {
+      "limit": "A private app can connect only the users the developer selects.",
+      "applies_to": "Private app before review",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "A **Private** app works only for users you select and doesn't need Pipedrive's review."
+      }
+    },
+    {
+      "limit": "A public app cannot be used by other Pipedrive users until Pipedrive approves it.",
+      "applies_to": "Public app before approval",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "A **Public** app is open to any Pipedrive user, needs a name that's unique across Pipedrive, and must be approved by Pipedrive before others can use it."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Pipedrive developer sandbox account",
+      "why": "The Pipedrive Developer Hub requires a signed-in developer account.",
+      "evidence": {
+        "label": "tested",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "signInWall: true"
+      }
+    },
+    {
+      "item": "Unique public app name",
+      "why": "A public app name must be unique across Pipedrive.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "A **Public** app is open to any Pipedrive user, needs a name that's unique across Pipedrive, and must be approved by Pipedrive before others can use it."
+      }
+    },
+    {
+      "item": "Registered callback URL",
+      "why": "The callback URL must exactly match the redirect URI used by the Composio auth config.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "set **Callback URL** to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field."
+      }
+    },
+    {
+      "item": "Access scopes",
+      "why": "Each area used by the app needs Read only or Full access.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "under **Access scopes**, choose **Read only** or **Full access** for each area your tools need, such as deals, contacts, activities, leads, products, or projects."
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "Pipedrive shows App not found during connection.",
+      "fix": "Confirm the app is approved and that its client ID, client secret and callback URL match the Composio auth config.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Pipedrive usually shows \"App not found\" when the OAuth app used for the connection is not approved or available for that user/workspace."
+      }
+    },
+    {
+      "blocker": "The callback URL does not match the Composio redirect URI.",
+      "fix": "Set the Pipedrive callback URL to the exact redirect URI stored in the Composio auth config.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "It must exactly match the auth config's `oauth_redirect_uri` field."
+      }
+    },
+    {
+      "blocker": "A public app is waiting for approval.",
+      "fix": "Submit the app from the App review info tab, or use a private app for selected users while you wait.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "For a public app, submit it from the **App review info** tab. Private apps skip review."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to the Pipedrive Developer Hub with your developer sandbox account.",
+      "who": "you",
+      "url": "https://app.pipedrive.com/developer-hub",
+      "why_human": "This step requires your Pipedrive account sign-in.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Sign in to the [Pipedrive Developer Hub](https://app.pipedrive.com/developer-hub) with your developer sandbox account and click **Create an app**."
+      }
+    },
+    {
+      "n": 2,
+      "text": "Click Create an app and choose Private or Public.",
+      "who": "you",
+      "url": "https://app.pipedrive.com/developer-hub",
+      "why_human": "This step creates the app inside your Pipedrive developer account.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Choose the app type. A **Private** app works only for users you select and doesn't need Pipedrive's review."
+      }
+    },
+    {
+      "n": 3,
+      "text": "On the Basic info tab, enter the app name and set the callback URL to https://backend.composio.dev/api/v1/auth-apps/add.",
+      "who": "you",
+      "url": "https://app.pipedrive.com/developer-hub",
+      "why_human": "This step saves the app identity and callback address in Pipedrive.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "enter an **App name** and set **Callback URL** to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field."
+      }
+    },
+    {
+      "n": 4,
+      "text": "On the OAuth and access scopes tab, choose Read only or Full access for each area your tools need.",
+      "who": "you",
+      "url": "https://app.pipedrive.com/developer-hub",
+      "why_human": "This step selects the permissions that users will grant to your app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "under **Access scopes**, choose **Read only** or **Full access** for each area your tools need, such as deals, contacts, activities, leads, products, or projects."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Scroll to OAuth credentials and copy the Client ID and Client Secret.",
+      "who": "you",
+      "url": "https://app.pipedrive.com/developer-hub",
+      "why_human": "This step exposes credentials that must be entered in Composio.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Scroll down to **OAuth credentials** and copy the **Client ID** and **Client Secret**."
+      }
+    },
+    {
+      "n": 6,
+      "text": "For a public app, submit it from the App review info tab.",
+      "who": "you",
+      "url": "https://app.pipedrive.com/developer-hub",
+      "why_human": "This step submits the app for Pipedrive approval.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "For a public app, submit it from the **App review info** tab. Private apps skip review."
+      }
+    },
+    {
+      "n": 7,
+      "text": "In the Composio dashboard, open Auth Configs, create a Pipedrive auth config, choose OAuth2 and paste your own Client ID and Client Secret.",
+      "who": "you",
+      "url": "https://dashboard.composio.dev/~/project/auth-configs",
+      "why_human": "This step requires your Composio account sign-in.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Choose **OAuth2** and your own credentials, then paste the Client ID and Client Secret."
+      }
+    },
+    {
+      "n": 8,
+      "text": "Create the auth config, click Connect Account, and approve access in Pipedrive.",
+      "who": "you",
+      "url": "https://dashboard.composio.dev/~/project/auth-configs",
+      "why_human": "This step starts the consent flow and requires Pipedrive approval.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Click **Create Auth Config**, then click **Connect Account** and approve access in Pipedrive."
+      }
+    },
+    {
+      "n": 9,
+      "text": "Confirm the connected account shows Active on the auth config's Connected Accounts tab.",
+      "who": "you",
+      "url": "https://dashboard.composio.dev/~/project/auth-configs",
+      "why_human": "This step checks the connection inside the Composio dashboard.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Confirm the account shows **Active** on the auth config's **Connected Accounts** tab."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Pipedrive toolkit documentation",
+      "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+      "read_at": "2026-12-04",
+      "kind": "reported",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Pipedrive Developers Corner",
+      "url": "https://developers.pipedrive.com/",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "blocked"
+    }
+  ],
+  "unverified": [
+    "The Pipedrive pages read here do not state setup time.",
+    "The Pipedrive pages read here do not state the public app review or approval wait.",
+    "The exact contents of the App review info form are not documented on the pages read here."
+  ],
+  "values": [
+    {
+      "name": "Redirect URL",
+      "value": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "where": "Pipedrive app, Callback URL",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "set **Callback URL** to `https://backend.composio.dev/api/v1/auth-apps/add`."
+      }
+    },
+    {
+      "name": "Auth Method",
+      "value": "OAuth2",
+      "where": "Composio auth config, auth method",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "Choose **OAuth2** and your own credentials, then paste the Client ID and Client Secret."
+      }
+    },
+    {
+      "name": "Access Scopes",
+      "value": "the scopes your app needs",
+      "where": "Pipedrive app, OAuth and access scopes",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "choose **Read only** or **Full access** for each area your tools need"
+      }
+    },
+    {
+      "name": "Give Back to Composio",
+      "value": "Client ID, Client Secret",
+      "where": "Composio auth config, credentials",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "paste the Client ID and Client Secret"
+      }
+    }
+  ],
+  "chat_blocks": [
+    "summary",
+    "actions"
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "app": "Typeform",
+  "slug": "typeform",
+  "website": "https://www.typeform.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": true,
+    "toolkit": "TYPEFORM",
+    "auth_types": [
+      "oauth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Use your own app name and branding on the OAuth consent screen",
+      "Control your own rate limits and quotas",
+      "Request scopes that the Composio-managed app may not include"
+    ]
+  },
+  "difficulty": {
+    "level": "easy",
+    "reason": "Typeform documents a self-serve OAuth app registration with no stated review or approval step.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s2"
+      ],
+      "quote": "You need to register your application in your Typeform account for it work with the Typeform OAuth 2.0 mechanism."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [],
+  "limits_while_waiting": [],
+  "requirements": [
+    {
+      "item": "Typeform account",
+      "why": "You must sign in to Typeform to create the OAuth app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Log in to your account at Typeform."
+      }
+    },
+    {
+      "item": "App name",
+      "why": "Typeform asks for the name of the OAuth app during registration.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "In the App Name field, type the name for your new app."
+      }
+    },
+    {
+      "item": "App website URL",
+      "why": "Typeform asks for the complete URL of the app homepage.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "In the App website field, type the complete URL for your app's homepage."
+      }
+    },
+    {
+      "item": "Redirect URI",
+      "why": "Typeform asks for the callback URL that receives the authorization code.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "In the Redirect URI(s) field, type the complete callback URL for your app."
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "The client secret is shown only once after registration.",
+      "fix": "Copy and store the client secret immediately, or regenerate it later from the Edit app panel.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "After you save your app, the app's client_secret will be shown only once. Make sure you copy it and store it somewhere safe."
+      }
+    },
+    {
+      "blocker": "The redirect URI must exactly match the callback URL registered for the app.",
+      "fix": "Use the same redirect URI in the OAuth authorization request and app registration.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "URL where the application should redirect after users log in and grant access."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to Typeform and open the Developer Apps section from the organization menu.",
+      "who": "you",
+      "url": "https://admin.typeform.com",
+      "why_human": "Typeform requires an account sign-in to create an OAuth app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Under Organization section, click Developer Apps."
+      }
+    },
+    {
+      "n": 2,
+      "text": "Click Register a new app.",
+      "who": "you",
+      "url": "https://admin.typeform.com",
+      "why_human": "The registration form is inside the signed-in Typeform admin panel.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Click Register a new app."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Enter the app name, app website URL, and Composio callback URL as the redirect URI.",
+      "who": "you",
+      "url": "https://admin.typeform.com",
+      "why_human": "Only the Typeform account owner can submit the app registration form.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "In the Redirect URI(s) field, type the complete callback URL for your app."
+      }
+    },
+    {
+      "n": 4,
+      "text": "Click Register app and copy the client secret while it is shown.",
+      "who": "you",
+      "url": "https://admin.typeform.com",
+      "why_human": "The client secret is revealed only once and must be stored by the person registering the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Click Register app."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Open the Developer Apps panel and copy the client ID.",
+      "who": "you",
+      "url": "https://admin.typeform.com",
+      "why_human": "The client ID is displayed in the signed-in developer panel.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "After that, you'll be able to see the client_id in the Developer Apps panel."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Give Composio the client ID, client secret, and registered redirect URI.",
+      "who": "you",
+      "why_human": "These credentials connect the Typeform OAuth app to Composio and must be handled by the account owner.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "You need to register your application in your Typeform account for it work with the Typeform OAuth 2.0 mechanism."
+      }
+    },
+    {
+      "n": 7,
+      "text": "Use the authorize URL https://api.typeform.com/oauth/authorize with the scopes your app needs.",
+      "who": "agent",
+      "url": "https://www.typeform.com/developers/get-started/applications.md",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "The first request, GET https://api.typeform.com/oauth/authorize, confirms your client_id, prompts the user to grant the permissions your app requires, and returns a temporary authorization code."
+      }
+    },
+    {
+      "n": 8,
+      "text": "Exchange the authorization code at https://api.typeform.com/oauth/token for an access token.",
+      "who": "agent",
+      "url": "https://www.typeform.com/developers/get-started/applications.md",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "The second request, POST https://api.typeform.com/oauth/token, confirms your temporary authorization code and returns your access token."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Typeform toolkit on Composio",
+      "url": "https://docs.composio.dev/toolkits/typeform.md",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Create applications that integrate with Typeform's APIs",
+      "url": "https://www.typeform.com/developers/get-started/applications.md",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "OAuth scopes for your applications",
+      "url": "https://www.typeform.com/developers/get-started/scopes.md",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s4",
+      "title": "Typeform developer applications console",
+      "url": "https://admin.typeform.com/account#/section/apps",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "blocked"
+    }
+  ],
+  "unverified": [
+    "Typeform does not state a setup time for registering the OAuth app.",
+    "Typeform does not state an approval wait or identify a review process for a newly registered OAuth app.",
+    "The exact Composio callback URL for Typeform was not provided in the pages read, so add the callback URL issued by Composio in the Redirect URI(s) field.",
+    "This guide assumes Typeform apps work immediately after registration because the official setup page describes registration and token exchange without a review step; that assumption is not explicitly confirmed.",
+    "No official page said which OAuth scopes the Composio Typeform toolkit requires, so choose only the scopes your integration uses from the published scope list and include offline if refresh tokens are needed."
+  ],
+  "values": [
+    {
+      "name": "Scopes",
+      "value": "accounts:read forms:read forms:write images:read images:write responses:read responses:write themes:read themes:write webhooks:read webhooks:write offline",
+      "where": "OAuth authorize request, scope parameter",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Always add the offline scope to receive a refresh token."
+      }
+    },
+    {
+      "name": "Auth method",
+      "value": "OAuth 2.0",
+      "where": "Composio Typeform connection setup",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Typeform uses OAuth 2.0 to secure the endpoints for the Create, Responses, and Webhooks APIs."
+      }
+    },
+    {
+      "name": "Give back to Composio",
+      "value": "Client ID, Client secret",
+      "where": "Composio dashboard, Typeform connection settings",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "When you register your app, you'll receive the client_id and client_secret for your application."
+      }
+    },
+    {
+      "name": "Authorize URL",
+      "value": "https://api.typeform.com/oauth/authorize",
+      "where": "OAuth authorization request",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "urlAuthorize | https://api.typeform.com/oauth/authorize"
+      }
+    },
+    {
+      "name": "Token URL",
+      "value": "https://api.typeform.com/oauth/token",
+      "where": "OAuth token exchange request",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "urlAccessToken | https://api.typeform.com/oauth/token"
+      }
+    }
+  ],
+  "chat_blocks": [
+    "summary",
+    "actions"
+  ]
+}

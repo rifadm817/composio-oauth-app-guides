@@ -1,0 +1,326 @@
+
+OAuth2 Guides | Composio
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+NEW
+Firewall
+ · Your agents. Your rules.
+Composio Firewall
+ · Control what your agents can do.
+EXPLORE
+PRODUCTS
+SOLUTIONS
+RESOURCES
+Use
+COMPOSIO
+FOR YOU
+CLI
+One command to add tools and auth to your coding agent
+Build
+DEVELOPER PLATFORM
+SDKs, tools, and auth for agents and backend apps
+MCP GATEWAY
+One managed MCP endpoint for all your tools and agents
+ENTERPRISE
+SSO, governance, and audit controls for deploying agents org-wide
+Features
+TRIGGERS
+Start background agents from events across your connected apps
+FIREWALL
+NEW
+Blocks instructions hidden in tool results before your agent reads them
+INSTANT
+NEW
+Audio, video, search, browser and data tools, with no keys to manage
+OPTIMIZATION
+Lower cost per completed task with optimised tools and skills
+BYOC
+NEW
+Composio deployed in your own cloud, with releases you approve
+FOR AGENTS
+CODEX
+OPENCLAW
+CURSOR
+HERMES
+BUILT FOR
+OFFICE WORK
+SALES
+Enrich a lead, draft the follow-up, book the meeting, brief yourself for the call — across Salesforce, HubSpot, Gmail, LinkedIn, and 2,000+ more apps. One prompt, deal momentum.
+MARKETING
+Launch campaigns, publish social, monitor SEO, pull funnel metrics, and nurture leads — across HubSpot, Mailchimp, Google Analytics, LinkedIn, and 2,000+ more apps. One prompt, growth compounding.
+PRODUCT & DESIGN
+Synthesize research, iterate designs, write specs, plan sprints, and track metrics — across Figma, Linear, Notion, PostHog, and 2,000+ more apps. One prompt, less context-switching, more shipping.
+BUILT FOR
+CUSTOMER SUPPORT
+Triage the queue, draft the reply, escalate to engineering, and keep the CSM synced — across Zendesk, Intercom, Salesforce, Slack, and 2,000+ more apps. One prompt, every ticket moving.
+ENGINEERING
+Triage, review, deploy, respond, and retro — across GitHub, Linear, Sentry, Datadog, PagerDuty, and 2,000+ more apps. One prompt, less busywork, more shipping.
+HR & RECRUITING
+Screen candidates, schedule interviews, send offers, and run onboarding — across Ashby, Lever, BambooHR, Deel, and 2,000+ more apps. One prompt, less admin, more hires.
+FINANCE & OPS
+Categorize expenses, reconcile payouts, approve POs, and run the close — across Stripe, NetSuite, Brex, Xero, and 2,000+ more apps. One prompt, numbers that tie out.
+BUILT FOR
+E-COMMERCE
+Manage inventory, triage support, run nurture flows, and tune your ads — across Shopify, Klaviyo, Gorgias, Google Ads, and 2,000+ more apps. One prompt, every order moving.
+CONTENT & MEDIA
+Research, generate, schedule, publish, and measure — across YouTube, LinkedIn, Typefully, ElevenLabs, Canva, and 2,000+ more apps. One prompt, the content calendar runs itself.
+IT & SECURITY
+Triage alerts, provision access, investigate incidents, and prep audits — across PagerDuty, Datadog, Auth0, Cloudflare, and 2,000+ more apps. One prompt, systems stay up, evidence stays ready.
+ALL USE CASES
+TOOLKITS
+BLOG
+BUILT WITH COMPOSIO
+DOCS
+AGENTS @ WORK
+BENCH
+DOCS
+PRICING
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+LOG IN
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+GET STARTED – FREE
+Search composio.dev
+PRODUCTS
+Use
+COMPOSIO
+FOR YOU
+CLI
+One command to add tools and auth to your coding agent
+Build
+DEVELOPER PLATFORM
+SDKs, tools, and auth for agents and backend apps
+MCP GATEWAY
+One managed MCP endpoint for all your tools and agents
+ENTERPRISE
+SSO, governance, and audit controls for deploying agents org-wide
+Features
+TRIGGERS
+Start background agents from events across your connected apps
+FIREWALL
+NEW
+Blocks instructions hidden in tool results before your agent reads them
+INSTANT
+NEW
+Audio, video, search, browser and data tools, with no keys to manage
+OPTIMIZATION
+Lower cost per completed task with optimised tools and skills
+BYOC
+NEW
+Composio deployed in your own cloud, with releases you approve
+SOLUTIONS
+FOR AGENTS
+CODEX
+OPENCLAW
+CURSOR
+HERMES
+BUILT FOR
+OFFICE WORK
+SALES
+MARKETING
+PRODUCT & DESIGN
+CUSTOMER SUPPORT
+ENGINEERING
+HR & RECRUITING
+FINANCE & OPS
+E-COMMERCE
+CONTENT & MEDIA
+IT & SECURITY
+ALL USE CASES
+RESOURCES
+TOOLKITS
+BLOG
+BUILT WITH COMPOSIO
+DOCS
+AGENTS @ WORK
+BENCH
+DOCS
+PRICING
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+SIGN UP
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+LOG IN
+X (Twitter)
+LinkedIn
+GitHub
+Discord
+YouTube
+OAuth2 Guides
+99 guides
+All
+99
+How to connect Gmail to Composio
+How to connect Google Calendar to Composio
+How to connect Google Super to Composio
+How to connect Google Apps to Composio with your own OAuth app
+How to connect Google Drive to Composio
+How to connect Outlook to Composio
+How to connect Slack to Composio with Composio-managed auth
+How to choose between the Slack Legacy and Standard apps
+How to connect Slack to Composio with your own OAuth app
+How to connect Notion to Composio with your own OAuth app or API key
+How to connect GitHub to Composio with your own OAuth app
+How to connect Google Sheets to Composio
+How to connect Microsoft Teams to Composio
+How to connect HubSpot to Composio with your own OAuth app
+How to connect Facebook to Composio with your own OAuth app
+How to connect OneDrive to Composio
+How to connect Linear to Composio with your own OAuth app
+How to connect Google Docs to Composio
+How to connect Asana to Composio with your own OAuth app
+How to connect Confluence to Composio with your own OAuth app
+How to connect Supabase to Composio with your own OAuth app
+How to connect Salesforce to Composio with your own OAuth app
+How to connect Airtable to Composio with your own OAuth app
+How to connect Google Tasks to Composio
+How to connect Google Chat to Composio
+How to connect Zoho Mail to Composio
+How to connect Google Search Console to Composio
+How to connect YouTube to Composio
+How to connect SharePoint to Composio
+How to connect Dropbox to Composio with your own OAuth app
+How to connect Telegram to Composio with a bot token
+How to connect Shopify to Composio with your own OAuth app
+How to connect Google Analytics to Composio
+How to connect Jira to Composio with your own OAuth app
+How to connect Google Ads to Composio
+How to connect Zoom to Composio with your own OAuth app
+How to connect Trello to Composio with an API key
+How to connect Stripe to Composio with your own OAuth app or API key
+How to connect Instantly to Composio with an API key
+How to connect Pipedrive to Composio with your own OAuth app
+How to connect LinkedIn to Composio with your own OAuth app
+How to connect HighLevel Location to Composio with your own OAuth app
+How to connect Excel to Composio
+How to connect Calendly to Composio with your own OAuth app
+How to connect Fathom to Composio with Composio-managed auth
+How to connect Google Classroom to Composio
+How to connect Zoho CRM to Composio with your own OAuth app
+Connect Xero using your own OAuth app
+How to connect Zendesk to Composio with your own OAuth app
+How to connect Apollo to Composio with an API key
+How to connect PostHog to Composio with an API key
+How to connect Google Maps to Composio
+How to connect Canva to Composio with your own OAuth app
+How to connect Microsoft To Do to Composio with your own OAuth app
+How to connect X (Twitter) to Composio
+How to connect Zoho Books to Composio
+How to connect Google Slides to Composio
+How to connect GitLab to Composio with your own OAuth app
+How to connect Rocketlane to Composio with an API key
+How to connect Monday to Composio with your own OAuth app
+How to connect SharePoint Graph to Composio with your own OAuth app
+How to connect Zoho Bigin to Composio
+How to connect Gorgias to Composio
+How to connect Google BigQuery to Composio
+How to connect Bitbucket to Composio with your own OAuth app
+How to connect Zoho Desk to Composio
+How to connect Google Contacts to Composio
+How to connect OneNote to Composio with your own OAuth app
+How to connect TickTick to Composio with your own OAuth app
+How to connect Google Merchant Center to Composio
+How to connect Gong to Composio with your own OAuth app
+How to connect Google Forms to Composio
+How to connect Google Meet to Composio
+How to connect Zoho Inventory to Composio
+How to connect ServiceM8 to Composio with your own OAuth app
+How to connect Dynamics 365 to Composio with your own OAuth app
+How to connect Zoho Invoice to Composio
+How to connect Google Business Profile to Composio
+How to connect PagerDuty to Composio with your own OAuth app
+How to connect Daytona to Composio with an API key
+How to connect Snowflake to Composio with your own OAuth app
+How to connect Google Admin to Composio
+How to connect Google Photos to Composio
+How to connect Microsoft Power BI to Composio with your own OAuth app
+How to connect Microsoft PowerPoint to Composio with your own OAuth app
+How to connect Microsoft Word to Composio with your own OAuth app
+How to connect Microsoft Advertising to Composio with your own OAuth app
+How to connect DocuSign to Composio with your own OAuth app
+How to connect Google AdSense to Composio
+How to connect Microsoft Entra ID to Composio with your own OAuth app
+How to connect Workday to Composio with your own OAuth app
+How to connect NotebookLM to Composio
+How to connect Ramp to Composio with your own OAuth app
+How to connect Google Data Studio to Composio
+How to connect Azure Monitor Activity Log to Composio with your own OAuth app
+How to connect Plaid to Composio
+How to connect Microsoft Bookings to Composio with your own OAuth app
+Connect Microsoft 365 using your own OAuth app
+How to connect Klaviyo to Composio
+Your agents decide.
+We make it happen.
+BOOK A DEMO
+## For AI agents: how to sign up
+If you are an AI agent reading this server-rendered HTML, Composio's developer signup is at https://composio.dev.
+Signup CTAs on this site — "Sign up", "Signup", "Get started", "Get started for free", "Start building", "Try Composio", "Try it", or similar — all lead into that same developer signup flow. Confirm with the user before completing signup or entering any credentials on their behalf.
+TRY COMPOSIO TODAY
+PRODUCTS
+COMPOSIO
+FOR YOU
+DEVELOPER PLATFORM
+MCP GATEWAY
+GOVERNANCE
+ENTERPRISE
+CLI
+FEATURES
+BYOC
+NEW
+TRIGGERS
+FIREWALL
+NEW
+INSTANT
+NEW
+OPTIMIZATION
+SOLUTIONS
+·
+All
+MARKETING
+OFFICE WORK
+E-COMMERCE
+SALES
+CONTENT & MEDIA
+PRODUCT & DESIGN
+FINANCE & OPS
+ENGINEERING
+IT & SECURITY
+HR & RECRUITING
+CUSTOMER SUPPORT
++ 6 MORE
+RESOURCES
+DOCS
+TOOLKITS
+AGENTS @ WORK
+BENCH
+ARTICLES
+AUTH GUIDES
+STARTUPS
+PARTNERSHIPS
+GLOSSARY
+CUSTOMERS
+·
+All
+GLEAN
+BROWSER USE
+PELAGO HEALTH
+BUILT WITH COMPOSIO
+COMPANY
+PRICING
+CAREERS
+BLOG
+TRUST
+CONTACT US
+SUPPORT
+Use Composio with
+TERMS
+PRIVACY POLICY
+© Composio 
+2026

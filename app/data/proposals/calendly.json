@@ -1,0 +1,270 @@
+{
+  "app": "Calendly",
+  "slug": "calendly",
+  "website": "https://www.calendly.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": true,
+    "toolkit": "CALENDLY",
+    "auth_types": [
+      "OAuth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Own branding on the OAuth consent screen",
+      "Own API rate limits",
+      "Scopes the managed app may not provide"
+    ]
+  },
+  "difficulty": {
+    "level": "medium",
+    "reason": "Setup is self-serve, but the app must use PKCE and select scopes carefully before production use.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s2"
+      ],
+      "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [],
+  "limits_while_waiting": [],
+  "requirements": [
+    {
+      "item": "Calendly account",
+      "why": "The developer must sign in to Calendly to create and manage the OAuth app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Log in to Calendly, or sign up for a Calendly account."
+      }
+    },
+    {
+      "item": "Exact redirect URI",
+      "why": "Calendly sends the authorization code to exactly one registered URI, and the token exchange must use the same URI.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Enter exactly one URI."
+      }
+    },
+    {
+      "item": "PKCE implementation using S256",
+      "why": "Calendly rejects authorization requests that do not include a code challenge.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "If the authorization request does not include a code challenge, the request fails."
+      }
+    },
+    {
+      "item": "At least one OAuth scope",
+      "why": "The app cannot be created without selecting a scope.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Select at least one scope."
+      }
+    },
+    {
+      "item": "Production HTTPS redirect URI",
+      "why": "Production apps cannot use an HTTP redirect URI.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Production | `https` URIs only"
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "Developer option is missing from the Calendly profile menu while the account is being moved.",
+      "fix": "Manage OAuth apps at developer.calendly.com/login until the Developer option appears.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Don't see Developer in your Profile menu? Your account is still being moved. Until then, manage OAuth apps at developer.calendly.com/login."
+      }
+    },
+    {
+      "blocker": "The client secret and webhook signing key are shown only once.",
+      "fix": "Copy and store the client ID, client secret, and webhook signing key securely before leaving the credentials screen.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Copy all three values and store them securely before you leave this screen."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to Calendly or create a Calendly account.",
+      "who": "you",
+      "url": "https://calendly.com/",
+      "why_human": "Calendly requires an authenticated account before an app can be created.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Log in to Calendly, or sign up for a Calendly account."
+      }
+    },
+    {
+      "n": 2,
+      "text": "Open Developer tools from the Calendly Profile menu.",
+      "who": "you",
+      "url": "https://calendly.com/app/developer",
+      "why_human": "Developer tools require a signed-in Calendly session.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Open Developer tools. In Calendly, open the Profile menu and select Developer."
+      }
+    },
+    {
+      "n": 3,
+      "text": "On the OAuth apps tab, select Create OAuth app.",
+      "who": "you",
+      "url": "https://calendly.com/app/developer",
+      "why_human": "Creating the app requires access to the signed-in developer console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "On the OAuth apps tab, select Create OAuth app."
+      }
+    },
+    {
+      "n": 4,
+      "text": "Enter the app name, the exact redirect URI, and Sandbox or Production as the environment.",
+      "who": "you",
+      "url": "https://calendly.com/app/developer",
+      "why_human": "These app details must be entered in the Calendly developer console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Enter the app details:"
+      }
+    },
+    {
+      "n": 5,
+      "text": "Select Next, choose the OAuth scopes the app needs, and select Create.",
+      "who": "you",
+      "url": "https://calendly.com/app/developer",
+      "why_human": "The developer must choose scopes in the signed-in console and submit the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Select the scopes that your app needs. Select at least one scope."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Copy the Client ID, Client secret, and Webhook signing key, then store them securely.",
+      "who": "you",
+      "url": "https://calendly.com/app/developer",
+      "why_human": "Calendly shows these credentials after creation and will not show the secret or signing key again.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+      }
+    },
+    {
+      "n": 7,
+      "text": "Configure the OAuth authorization request with PKCE using the S256 challenge method.",
+      "who": "agent",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app.md",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method."
+      }
+    },
+    {
+      "n": 8,
+      "text": "Exchange the authorization code at Calendly's token endpoint using the same redirect URI and the generated PKCE verifier.",
+      "who": "agent",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app.md",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Include these parameters: `grant_type`: `authorization_code`, `code`: the authorization code, `redirect_uri`: the same redirect URI that you used to get the code, `client_id`: your client ID, `code_verifier`: the verifier that you generated in step 1."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "How to connect Calendly to Composio with your own OAuth app",
+      "url": "https://composio.dev/auth/calendly",
+      "read_at": "2026-12-04",
+      "kind": "reported",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Creating an OAuth app",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app.md",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "Build with Calendly",
+      "url": "https://developer.calendly.com/docs/getting-started/overview",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "blocked"
+    }
+  ],
+  "unverified": [
+    "Calendly's review or approval time was not found or confirmed.",
+    "Calendly's app review requirements, including any privacy policy, demo video, scope justification, or security assessment, were not confirmed.",
+    "Calendly's production app review process and whether it repeats were not confirmed.",
+    "Composio's own-app integration snippet for Calendly was not available in the researched pages."
+  ],
+  "chat_blocks": [
+    "summary",
+    "actions"
+  ]
+}

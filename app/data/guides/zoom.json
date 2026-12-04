@@ -1,0 +1,353 @@
+{
+  "app": "Zoom",
+  "slug": "zoom",
+  "website": "https://developers.zoom.us/",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": true,
+    "toolkit": "ZOOM",
+    "auth_types": [
+      "OAuth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Put your app name on the Zoom consent screen.",
+      "Get dedicated Zoom rate limits instead of sharing Composio's managed app quota.",
+      "Request scopes that Composio's managed Zoom app does not include."
+    ]
+  },
+  "difficulty": {
+    "level": "medium",
+    "reason": "Creating the app is self-serve, but each scope you add is a request to the Zoom Security Review team, which can reject it.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s2"
+      ],
+      "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [],
+  "limits_while_waiting": [
+    {
+      "limit": "Use development credentials while building and testing the app.",
+      "applies_to": "Development testing",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Use development credentials while you are building and testing your app."
+      }
+    },
+    {
+      "limit": "Use Local Test and Add App Now to authorize a test user before publishing.",
+      "applies_to": "Unpublished app testing",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "You can get a user authorization code by adding your app to your Zoom account. To do this, navigate to the Local Test page, and choose Add App Now."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "A Zoom account owned or administered by you, or with the Zoom for developers role.",
+      "why": "The Developer link is only available to accounts with developer permission.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "You are either the Zoom account owner, account admin, or have been assigned the Zoom for developers role."
+      }
+    },
+    {
+      "item": "A general app's development Client ID and Client Secret.",
+      "why": "Zoom generates these credentials, and Composio needs them for the OAuth2 auth config.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "The build flow automatically generates app credentials (client ID & client secret) for your app."
+      }
+    },
+    {
+      "item": "An OAuth redirect URL.",
+      "why": "Zoom requires a redirect endpoint before it can complete user authorization.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "OAuth redirect URL (required): Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+      }
+    },
+    {
+      "item": "An OAuth allow list entry for the redirect URL.",
+      "why": "Zoom checks redirect destinations against the allow list.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "OAuth allow lists (required): Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows."
+      }
+    },
+    {
+      "item": "The Zoom scopes your app needs.",
+      "why": "Zoom enables no scopes by default, so the app cannot use APIs until you add them.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "By default, Zoom does not enable any scopes on your application. You need to enable the ones you require manually."
+      }
+    },
+    {
+      "item": "A Composio dashboard auth config for the Zoom toolkit.",
+      "why": "The Client ID, Client Secret, callback URL, and approved scopes are configured there.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s4"
+        ],
+        "quote": "For OAuth toolkits, the dashboard shows the redirect URI to add in the provider's developer portal."
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "The Developer link is missing because the signed-in account lacks developer permission.",
+      "fix": "Ask the account owner or admin to assign the Zoom for developers role with View and Edit permissions.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "The Marketplace only displays the Developer link when it detects that the user has the proper developer permissions. If you do not see it displayed, check with your admin that you have the correct permissions assigned."
+      }
+    },
+    {
+      "blocker": "Authorization fails when the redirect URL does not match the OAuth redirect URL or allow list.",
+      "fix": "Add the exact Composio callback to both OAuth fields without changing its scheme, host, or path.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "You\u2019ll also need to configure the Authorized Redirect URI of the application to point to Composio\u2019s callback URL."
+      }
+    },
+    {
+      "blocker": "Using production credentials before the app is published fails during testing.",
+      "fix": "Use the development Client ID and Client Secret during setup and testing.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "App credentials for development differ from app credentials for production."
+      }
+    },
+    {
+      "blocker": "The app cannot call Zoom APIs because no scopes are enabled.",
+      "fix": "Add the scopes needed by the specific Zoom tools you will use.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "By default, Zoom does not enable any scopes on your application. You need to enable the ones you require manually."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to the Zoom App Marketplace with a developer-enabled account.",
+      "who": "you",
+      "url": "https://marketplace.zoom.us/user/build",
+      "why_human": "This needs a Zoom sign-in and developer permission.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Use an account with developer permissions. Go to the Zoom App Marketplace, and sign-in."
+      }
+    },
+    {
+      "n": 2,
+      "text": "Open Developer and choose Build an app.",
+      "who": "you",
+      "url": "https://marketplace.zoom.us/user/build",
+      "why_human": "The Developer area is inside the signed-in Marketplace.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "In the lower-left navigation pane, click Developer."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Select General app and click Create.",
+      "who": "you",
+      "url": "https://marketplace.zoom.us/user/build",
+      "why_human": "Creating the app requires the signed-in developer console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "On the app creation screen, select General app and click Create."
+      }
+    },
+    {
+      "n": 4,
+      "text": "On Basic Info, copy the development Client ID and Client Secret.",
+      "who": "you",
+      "url": "https://marketplace.zoom.us/user/build",
+      "why_human": "These credentials are visible only inside the signed-in app console.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "The build flow automatically generates app credentials (client ID & client secret) for your app."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Set the OAuth redirect URL and add the same URL to the OAuth allow list: https://backend.composio.dev/api/v3/toolkits/auth/callback.",
+      "who": "you",
+      "url": "https://marketplace.zoom.us/user/build",
+      "why_human": "Zoom requires the redirect fields to be saved in the app console.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "In the OAuth Information section (just below the Client ID and Client Secret), add the following URL:https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      }
+    },
+    {
+      "n": 6,
+      "text": "Open Scopes, add only the scopes required by the Zoom tools you will use, and save.",
+      "who": "you",
+      "url": "https://marketplace.zoom.us/user/build",
+      "why_human": "Scope selection needs the signed-in app console and knowledge of your API calls.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Under the Scopes tab, under Build your app, hit the + Add Scopes button to get a list of products with their scopes."
+      }
+    },
+    {
+      "n": 7,
+      "text": "Open Local Test, click Add App Now, and authorize a test Zoom account.",
+      "who": "you",
+      "url": "https://marketplace.zoom.us/user/build",
+      "why_human": "The test user must approve the app through Zoom authorization.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "You can get a user authorization code by adding your app to your Zoom account. To do this, navigate to the Local Test page, and choose Add App Now."
+      }
+    },
+    {
+      "n": 8,
+      "text": "Create a Zoom OAuth2 auth config in Composio and paste the Client ID, Client Secret, and callback URL.",
+      "who": "you",
+      "url": "https://dashboard.composio.dev/",
+      "why_human": "The Composio dashboard needs your sign-in and the provider credentials.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Paste the Client ID and Client Secret you just copied from Zoom into their respective fields and use the same callbackurl you used creating zoom auth app."
+      }
+    },
+    {
+      "n": 9,
+      "text": "Draft a short scope justification from the app's actual API calls before any marketplace submission.",
+      "who": "agent",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OAuth 2.0",
+      "url": "https://developers.zoom.us/docs/integrations/oauth/",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Create an OAuth app",
+      "url": "https://developers.zoom.us/docs/integrations/create/",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "How to connect Zoom to Composio with your own OAuth app",
+      "url": "https://composio.dev/auth/zoom",
+      "read_at": "2026-12-04",
+      "kind": "reported",
+      "fetched": "read"
+    },
+    {
+      "id": "s4",
+      "title": "Managed vs custom auth",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "read_at": "2026-12-04",
+      "kind": "reported",
+      "fetched": "read"
+    },
+    {
+      "id": "s5",
+      "title": "Zoom App Marketplace developer console",
+      "url": "https://marketplace.zoom.us/develop/create",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    }
+  ],
+  "unverified": [
+    "The Zoom app-review page returned not found for the paths tried, so the review stages, review requirements, and approval time are unknown.",
+    "Whether marketplace publishing needs a privacy policy, demo video, test account, or security review is unconfirmed.",
+    "Where the review applies, including whether it covers each published app or each scope change, is unconfirmed.",
+    "The exact scope subset needed for the Composio Zoom tools is unconfirmed; the supported scope list is a menu, not a required set.",
+    "The console open attempt errored before showing a signed-in page, so the sign-in step is inferred from Zoom's documented prerequisite."
+  ],
+  "chat_blocks": [
+    "actions"
+  ]
+}

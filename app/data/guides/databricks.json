@@ -1,0 +1,298 @@
+{
+  "app": "Databricks",
+  "slug": "databricks",
+  "website": "https://docs.databricks.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": false,
+    "toolkit": "DATABRICKS",
+    "auth_types": [
+      "OAUTH2",
+      "API_KEY"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": []
+  },
+  "difficulty": {
+    "level": "easy",
+    "reason": "Not confirmed. Databricks documents enabling a custom OAuth app, but the pages read state neither a review nor an approval wait.",
+    "evidence": {
+      "label": "unverified",
+      "source_ids": []
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [],
+  "limits_while_waiting": [],
+  "requirements": [
+    {
+      "item": "Databricks CLI authenticated to the account",
+      "why": "The documented OAuth integration commands require an authenticated CLI.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s5"
+        ],
+        "quote": "Install the Databricks CLI and set up authentication between the Databricks CLI and your Databricks account."
+      }
+    },
+    {
+      "item": "Databricks account ID",
+      "why": "Account-level OAuth integration commands need the account ID.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s5"
+        ],
+        "quote": "Locate your account ID."
+      }
+    },
+    {
+      "item": "Custom OAuth app integration",
+      "why": "Databricks requires the app's client ID when the app is not a built-in Databricks tool.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "you must enable a custom OAuth application and use its client_id in your requests"
+      }
+    },
+    {
+      "item": "OAuth client ID and client secret",
+      "why": "Databricks documents a client ID and client secret for token requests.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s4"
+        ],
+        "quote": "Set CLIENT_ID and CLIENT_SECRET as described in the M2M guide."
+      }
+    },
+    {
+      "item": "Composio redirect URL",
+      "why": "The OAuth app needs the exact callback address supplied by Composio.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "The Composio callback URL for Databricks is not published on the toolkit page.",
+      "fix": "Get the exact redirect URL from Composio before registering the OAuth app.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "blocker": "The Databricks account console redirected to sign-in, so the custom OAuth app page could not be checked.",
+      "fix": "Open the account console after signing in and locate the custom OAuth app integration page.",
+      "evidence": {
+        "label": "tested",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "redirected to a sign-in URL; page text asks to sign in"
+      }
+    },
+    {
+      "blocker": "The pages read do not confirm whether a custom OAuth app needs a client secret for user authorization.",
+      "fix": "Check the custom OAuth app integration details before entering credentials in Composio.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to the Databricks account console.",
+      "who": "you",
+      "why_human": "The console requires an interactive sign-in before OAuth app setup.",
+      "evidence": {
+        "label": "tested",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "redirected to a sign-in URL; page text asks to sign in"
+      }
+    },
+    {
+      "n": 2,
+      "text": "Enable a custom OAuth app integration and record its client ID.",
+      "who": "you",
+      "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-u2m",
+      "why_human": "A person must sign in to create or enable the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "you must enable a custom OAuth application and use its client_id in your requests"
+      }
+    },
+    {
+      "n": 3,
+      "text": "Add the redirect URL supplied by Composio to the OAuth app.",
+      "who": "you",
+      "why_human": "A signed-in person must edit the app settings.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "n": 4,
+      "text": "Set the scopes to all-apis and offline_access.",
+      "who": "you",
+      "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-u2m",
+      "why_human": "The scope values are part of the OAuth authorization request.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "scope=all-apis+offline_access"
+      }
+    },
+    {
+      "n": 5,
+      "text": "Enter the OAuth client ID and client secret in the Composio Databricks connection.",
+      "who": "you",
+      "url": "https://docs.composio.dev/toolkits/databricks.md",
+      "why_human": "The credentials are created in Databricks and entered in the Composio dashboard.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s4"
+        ],
+        "quote": "Set CLIENT_ID and CLIENT_SECRET as described in the M2M guide."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Run the Databricks OAuth connection test in Composio.",
+      "who": "you",
+      "url": "https://docs.composio.dev/toolkits/databricks.md",
+      "why_human": "The connection test runs from the signed-in Composio dashboard.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Databricks toolkit",
+      "url": "https://docs.composio.dev/toolkits/databricks.md",
+      "read_at": "2026-12-04",
+      "kind": "reported",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "Databricks Sign In",
+      "url": "https://accounts.cloud.databricks.com",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "Authorize user access to Databricks with OAuth | Databricks on AWS",
+      "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-u2m",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s4",
+      "title": "Request OAuth tokens with authorization details | Databricks on AWS",
+      "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-authorization-details",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s5",
+      "title": "Override partner OAuth token lifetime policy | Databricks on AWS",
+      "url": "https://docs.databricks.com/aws/en/integrations/manage-oauth",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    }
+  ],
+  "unverified": [
+    "The Composio toolkit page does not publish a redirect URL for Databricks OAuth apps.",
+    "The Databricks pages read do not state whether a custom OAuth app needs a client secret for user authorization.",
+    "No setup or approval wait time was published on the pages read.",
+    "The exact custom OAuth app page in the Databricks account console was not reached because the console redirected to sign-in.",
+    "The Databricks CLI command that creates a custom app integration was not read.",
+    "The pages read give all-apis and offline_access for a Databricks user authorization request, not for Composio's exact connection.",
+    "The guide does not establish whether Databricks requires a formal review for custom OAuth apps."
+  ],
+  "values": [
+    {
+      "name": "Auth method",
+      "value": "OAUTH2",
+      "where": "Composio Databricks connection",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "**Auth:** OAUTH2, API_KEY"
+      }
+    },
+    {
+      "name": "Scopes",
+      "value": "all-apis offline_access",
+      "where": "Databricks OAuth app, scopes",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "scope=all-apis+offline_access"
+      }
+    },
+    {
+      "name": "Token URL",
+      "value": "https://<databricks-instance>/oidc/v1/token",
+      "where": "Composio, Token URL",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s4"
+        ],
+        "quote": "https://<databricks-instance>/oidc/v1/token"
+      }
+    },
+    {
+      "name": "Give back to Composio",
+      "value": "Client ID, Client secret",
+      "where": "Composio, OAuth credentials",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s4"
+        ],
+        "quote": "Set CLIENT_ID and CLIENT_SECRET as described in the M2M guide."
+      }
+    }
+  ],
+  "chat_blocks": []
+}

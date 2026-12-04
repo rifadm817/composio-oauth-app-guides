@@ -1,0 +1,379 @@
+{
+  "app": "Slack",
+  "slug": "slack",
+  "website": "https://slack.com",
+  "checked_at": "2026-12-04",
+  "origin": "agent",
+  "composio": {
+    "managed": true,
+    "toolkit": "SLACK",
+    "auth_types": [
+      "OAuth2"
+    ],
+    "lookup_read_at": "2026-12-04",
+    "own_app_reasons": [
+      "Your app name appears on the Slack consent screen.",
+      "Your Slack app gets dedicated provider rate limits instead of sharing quota with other Composio customers.",
+      "You need Slack scopes outside the set in Composio's managed app.",
+      "You need faster polling triggers."
+    ]
+  },
+  "difficulty": {
+    "level": "medium",
+    "reason": "Slack OAuth setup is direct; public Marketplace listing adds review work.",
+    "evidence": {
+      "label": "official",
+      "source_ids": [
+        "s2"
+      ],
+      "quote": "Distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers; however, apps intended for commercial distribution should be submitted and approved for listing in the Slack Marketplace."
+    }
+  },
+  "time": {
+    "setup": {
+      "unknown": true
+    },
+    "approval": {
+      "unknown": true
+    }
+  },
+  "gates": [
+    {
+      "name": "Slack Marketplace review",
+      "required_for": "Listing the app in the Slack Marketplace"
+    }
+  ],
+  "limits_while_waiting": [
+    {
+      "limit": "A new app can be installed only in its associated workspace until OAuth and distribution are set up.",
+      "applies_to": "Apps without distribution enabled",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "By default, a newly built Slack app can only be installed in its associated workspace as mentioned above."
+      }
+    },
+    {
+      "limit": "An unlisted app can be installed in other workspaces for a pilot before the app is listed in the Marketplace.",
+      "applies_to": "Apps in pilot or review preparation",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers; however, apps intended for commercial distribution should be submitted and approved for listing in the Slack Marketplace."
+      }
+    },
+    {
+      "limit": "Some workspaces block installation until a workspace administrator approves the app.",
+      "applies_to": "Installations in restricted workspaces",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Some workspaces will restrict app installation so that only workspace administrators can provide authorization."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "item": "Slack account and workspace to own the app.",
+      "why": "Slack creates the app inside a workspace that controls installation.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s5"
+        ],
+        "quote": "Enter your App Name (e.g., Composio Integration) and select your Slack workspace."
+      }
+    },
+    {
+      "item": "HTTPS OAuth redirect URL.",
+      "why": "Slack sends the authorization code to this URL after the user approves the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "The redirect_uri must use HTTPS."
+      }
+    },
+    {
+      "item": "Minimum set of bot scopes and user scopes.",
+      "why": "Scopes decide what the app can read or change after installation.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "During the OAuth flow, you specify which scopes your app needs. Those scopes determine exactly which doors your app can open."
+      }
+    },
+    {
+      "item": "Marketplace submission details covering app suitability, functionality, security, design, and listing content.",
+      "why": "Slack checks these areas during Marketplace review.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Submission guidelines and requirements: The guidelines we check your app against during review, covering app suitability, functionality, security, design, and the details of your listing."
+      }
+    },
+    {
+      "item": "Agreement to Slack Marketplace terms and its security review process.",
+      "why": "Distribution through the Marketplace is subject to those terms.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Terms & conditions: The policies, agreements, and security review process you agree to when you distribute your app through the Slack Marketplace."
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "A redirect URL that is not HTTPS, or a redirect_uri that does not match a saved Redirect URL.",
+      "fix": "Use an HTTPS URL and send the same redirect_uri in the authorize and access steps.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "The redirect_uri must use HTTPS."
+      }
+    },
+    {
+      "blocker": "Multiple Redirect URLs without the same redirect_uri in both OAuth steps.",
+      "fix": "Send the same redirect_uri in the authorize and access requests.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "When there are multiple Redirect URL values configured, the redirect_url parameter must be sent in both the Authorize and Access steps described below, and the parameter value must be the same for both steps"
+      }
+    },
+    {
+      "blocker": "Mixing Sign in with Slack scopes with other scopes in one OAuth flow.",
+      "fix": "Run separate OAuth flows for each scope set.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "A scope conflict occurs when attempting to combine Sign in with Slack (SIWS) user scopes with non-Sign in with Slack scopes in the same OAuth flow"
+      }
+    },
+    {
+      "blocker": "Excessive permission requests can cause installation rejection.",
+      "fix": "Request only the scopes the app needs for visible features.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s1"
+        ],
+        "quote": "without requesting excessive permissions that could cause installations to be rejected"
+      }
+    },
+    {
+      "blocker": "A workspace administrator can block installation.",
+      "fix": "Ask the administrator to approve the app and explain why each scope is needed.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Some workspaces will restrict app installation so that only workspace administrators can provide authorization."
+      }
+    },
+    {
+      "blocker": "A Marketplace listing can fail review on app quality, security, or listing details.",
+      "fix": "Check Slack's submission guidelines before submitting the app.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Submission guidelines and requirements: The guidelines we check your app against during review, covering app suitability, functionality, security, design, and the details of your listing."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sign in to the Slack API dashboard with the Slack account that will own the app.",
+      "who": "you",
+      "url": "https://api.slack.com/apps",
+      "why_human": "Slack requires an account sign-in before the app dashboard opens.",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "n": 2,
+      "text": "Create a Slack app from scratch and select its workspace.",
+      "who": "you",
+      "url": "https://api.slack.com/apps",
+      "why_human": "You must choose the workspace that will own the app.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s5"
+        ],
+        "quote": "Go to the Slack API Dashboard and click Create New App."
+      }
+    },
+    {
+      "n": 3,
+      "text": "Open OAuth & Permissions and add the HTTPS redirect URL that will receive Slack's authorization code. For Composio, use the callback URL in the own-app guide.",
+      "who": "you",
+      "url": "https://api.slack.com/apps",
+      "why_human": "Only the app owner can add and save redirect URLs.",
+      "evidence": {
+        "label": "reported",
+        "source_ids": [
+          "s5"
+        ],
+        "quote": "Paste the following Composio callback URL:https://backend.composio.dev/api/v1/auth-apps/add"
+      }
+    },
+    {
+      "n": 4,
+      "text": "Add the bot scopes and user scopes that match the app's features.",
+      "who": "you",
+      "url": "https://api.slack.com/apps",
+      "why_human": "You choose the permissions users will see on the consent screen.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "The list of permissions an app requests is also important to the decisions admins make, so ensure that your app only requests the permissions it absolutely needs."
+      }
+    },
+    {
+      "n": 5,
+      "text": "Draft a short scope justification for each scope and tie it to a user-visible feature.",
+      "who": "agent",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "The list of permissions an app requests is also important to the decisions admins make, so ensure that your app only requests the permissions it absolutely needs."
+      }
+    },
+    {
+      "n": 6,
+      "text": "Open Manage Distribution, complete the public distribution checklist, and activate public distribution for unlisted installs.",
+      "who": "you",
+      "url": "https://api.slack.com/apps",
+      "why_human": "The app owner must complete the checklist in the app dashboard.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Scroll to Share Your App with Other Workspaces within the Manage Distribution section."
+      }
+    },
+    {
+      "n": 7,
+      "text": "Draft a privacy policy checklist, demo video script, and review notes for the app owner.",
+      "who": "agent",
+      "evidence": {
+        "label": "unverified",
+        "source_ids": []
+      }
+    },
+    {
+      "n": 8,
+      "text": "Submit the app for Slack Marketplace review if the app needs a public listing.",
+      "who": "you",
+      "url": "https://docs.slack.dev/slack-marketplace/",
+      "why_human": "Submission requires the app owner's account and agreement to Slack's terms.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s2"
+        ],
+        "quote": "Distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers; however, apps intended for commercial distribution should be submitted and approved for listing in the Slack Marketplace."
+      }
+    },
+    {
+      "n": 9,
+      "text": "Wait for Slack's decision and answer any reviewer questions from the owning account.",
+      "who": "you",
+      "url": "https://docs.slack.dev/slack-marketplace/",
+      "why_human": "The app owner must respond to Slack during review.",
+      "evidence": {
+        "label": "official",
+        "source_ids": [
+          "s3"
+        ],
+        "quote": "Review process: What happens after you submit your app, including the prerequisites your app needs to meet before review and how to prepare for a smooth submission."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
+      "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s2",
+      "title": "App lifecycle & distribution | Slack Developer Docs",
+      "url": "https://docs.slack.dev/app-management/distribution/",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s3",
+      "title": "Slack Marketplace | Slack Developer Docs",
+      "url": "https://docs.slack.dev/slack-marketplace/",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s4",
+      "title": "Managed vs custom auth | Composio Docs",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    },
+    {
+      "id": "s5",
+      "title": "How to connect Slack to Composio with your own OAuth app | Composio",
+      "url": "https://composio.dev/auth/slack_custom",
+      "read_at": "2026-12-04",
+      "kind": "official",
+      "fetched": "read"
+    }
+  ],
+  "unverified": [
+    "Slack does not state an OAuth app setup time in the pages read, so setup time is unknown.",
+    "Slack does not state a Marketplace review time in the pages read, so approval time is unknown.",
+    "Slack's exact requirements for a verified domain, privacy policy URL, demo video, security assessment, and business verification were not confirmed.",
+    "The exact scope justification template, demo video length, and privacy policy checklist for Slack were not confirmed.",
+    "The Slack app dashboard sign-in page could not be inspected because the browser failed to launch.",
+    "Whether Slack Marketplace review recurs on a fixed schedule was not confirmed.",
+    "Whether a Slack app can collect Marketplace installs while its review is pending was not confirmed."
+  ],
+  "composio_snippet": {
+    "ts": "import { Composio } from '@composio/core';\nconst composio = new Composio();\nconst session = await composio.create(\"user_123\", {\n  authConfigs: {\n    slack: \"ac_your_slack_config\",\n  },\n});",
+    "py": "session = composio.create(\n    user_id=\"user_123\",\n    auth_configs={\n        \"slack\": \"ac_your_slack_config\",\n    },\n)"
+  }
+}
